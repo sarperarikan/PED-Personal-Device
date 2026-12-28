@@ -109,9 +109,9 @@ Listen to the built-in instructions using **6 → 1** for navigation, **6 → 2*
 ### Use the Bluetooth keyboard
 
 1. Open Bluetooth settings on your Windows, Android, iOS or Linux device. On the Cardputer, select **8 → 4** or **5 → 3**. At this point H returns to the main menu and Delete goes back. Confirming with Enter restarts the device in keyboard mode.
-2. Select **AccessiMind Keys**. Use the top button to hear the pairing code again. On the connected device, set the physical keyboard layout to **Turkish Q** for Turkish or **English (US)** for English.
+2. Select **AccessiMind Keys**. The keyboard announces when it is ready. If the phone shows six digits, compare them with the spoken digits. Only if all six match, press **Enter** on the keyboard and select **Pair** on the phone. Otherwise press **Delete** and cancel on the phone. Press Enter or Delete twice if double press is enabled. If the phone shows an input field, enter the six digits spoken for that attempt on the phone. Do not reuse a previous code. If pairing is still pending, the code repeats once after twelve seconds. Before connecting, double-press **1** or the top button to hear the status or current code again. Press once if double press is off. Once connected, **1** types normally. Pairing failure and disconnection have distinct announcements. On the connected device, set the physical keyboard layout to **Turkish Q** for Turkish or **English (US)** for English.
 3. In a blank text field, press each key once. H types a letter. The management panel is unavailable in this mode.
-4. To exit, hold the top button for two seconds. The device restarts in normal mode.
+4. To exit keyboard mode, press and release Ctrl alone three times within three seconds, or hold the top button for two seconds. The device restarts in normal mode.
 
 ### Turkish Q characters
 

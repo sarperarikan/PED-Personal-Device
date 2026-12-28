@@ -11,6 +11,8 @@ Check the battery, read a note, send a saved infrared command or use the card as
 
 Built for **M5Stack Cardputer-ADV, ESP32-S3, 8 MB** only. Check the model label before installing. Other ESP32-S3 boards may share the USB identifier. PED is the project name. The firmware and Windows utility identify themselves as **AccessiMind**. This repository distributes the general package and its documentation.
 
+**Unreleased keyboard update** · [Pairing and typing](docs/en/user-guide.md) now cover spoken confirmation and the Ctrl shortcut. The v0.6.0-dev download predates these changes.
+
 **Unreleased web search fix** · [W with OpenClaw or Hermes](docs/en/ai.md) requires updated firmware, Connect and a compatible gateway. The linked v0.6.0-dev download predates this change.
 
 ## Start here
@@ -40,7 +42,7 @@ Built for **M5Stack Cardputer-ADV, ESP32-S3, 8 MB** only. Check the model label 
 | Toggle voice guidance | 5 → 4 → 2 |
 | Run the setup wizard again | 5 → 4 → 5 |
 | Start the Bluetooth keyboard | 8 → 4, then Enter to confirm restart |
-| Leave the Bluetooth keyboard | Hold the top button for two seconds |
+| Leave the Bluetooth keyboard | Press and release Ctrl alone three times in three seconds, or hold the top button for two seconds |
 | Find a local assistant | Space |
 | Record and send a question | Use the top button to start, then use it again to send |
 

@@ -11,6 +11,8 @@ PED ile bilgisayarı açmadan pil düzeyini dinleyebilir, bir notu okuyabilir, k
 
 Yalnızca **M5Stack Cardputer-ADV, ESP32-S3, 8 MB** için hazırlanmıştır. Kartın üstündeki model adını kontrol edin. Başka bir ESP32-S3 aynı USB kimliğiyle görünebilir. PED proje adıdır. Kart ve Windows aracı **AccessiMind** adını kullanır. Bu depo kart sürümünün kullanım belgelerini ve hazır genel paketini dağıtır.
 
+**Henüz yayımlanmayan klavye güncellemesi** · [Klavye kılavuzu](docs/tr/kullanim.md) sesli eşleştirmeyi ve Ctrl kısayolunu açıklıyor. v0.6.0-dev indirmesi bu değişiklikleri içermiyor.
+
 **Henüz yayımlanmayan web araması düzeltmesi** · [OpenClaw veya Hermes ile W kullanımı](docs/tr/yapay-zeka.md) için güncel kart yazılımı, Connect ve uyumlu bir geçit gerekiyor. Bağlantıdaki v0.6.0-dev paketi bu değişikliği içermiyor.
 
 ## Nereden başlamalıyım?
@@ -40,7 +42,7 @@ Yalnızca **M5Stack Cardputer-ADV, ESP32-S3, 8 MB** için hazırlanmıştır. Ka
 | Sesli yönlendirmeyi değiştirmek | 5 → 4 → 2 |
 | Sihirbazı yeniden açmak | 5 → 4 → 5 |
 | Bluetooth klavyeyi başlatmak | 8 → 4, ardından Enter ile yeniden başlatmayı onaylayın |
-| Bluetooth klavyeden çıkmak | Üst düğmeyi iki saniye basılı tutun |
+| Bluetooth klavyeden çıkmak | Üç saniye içinde Ctrl tuşuna tek başına üç kez basıp bırakın veya üst düğmeyi iki saniye basılı tutun |
 | Yerel asistan aramak | Boşluk |
 | Ses kaydı başlatmak ve göndermek | Üst düğmeyle başlatın, aynı düğmeyle gönderin |
 

@@ -6,10 +6,16 @@ Start with the last step that worked. Change one thing at a time. Most connectio
 
 ## The card starts but the keys seem unresponsive
 
-1. If letters appear on your computer, the card is in Bluetooth keyboard mode. Hold the top button for two seconds and release it. The card restarts in normal mode.
+1. If letters appear on your computer, the card is in Bluetooth keyboard mode. To exit keyboard mode, press and release Ctrl alone three times within three seconds, or hold the top button for two seconds. The card restarts in normal mode.
 2. In a menu, press and release H. If you hear “Main menu”, press H again within three seconds. Stop when you hear “Returning to the main menu”. Single press skips the preview.
 3. Use **1 → 1** to check the battery. Hearing an item's name is the preview. Use **5 → 4 → 1** to change double press.
 4. If speech is silent, raise the volume with +. Enable voice guidance under Settings in the panel if needed. **5 → 4 → 2** toggles the current setting.
+
+## Android shows a connected keyboard but typing produces no text
+
+1. In Android Bluetooth settings, open device settings for **AccessiMind Keys**. Enable **Text input** if available.
+2. Tap an empty note. Press and release A once on the card. Double press does not apply to ordinary typing.
+3. If typing still fails, forget only **AccessiMind Keys** and [pair the keyboard again](user-guide.md). Compare all six digits when prompted. Cancel if they differ.
 
 ## Windows cannot find the card
 

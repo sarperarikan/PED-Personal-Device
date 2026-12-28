@@ -4,8 +4,11 @@
 
 ## Unreleased · Henüz yayımlanmadı
 
-- **English** — W and 4 → 5 now capture and send speech for remote web searches. Connect distinguishes unsupported gateways from answers without sources. See [gateway integration](connect/VOICE.md). The board files here cover this fix only and require the full firmware project to build. The v0.6.0-dev download is unchanged.
-- **Türkçe** — W ve 4 → 5 artık uzak web araması için sesi kaydedip gönderiyor. Connect, aramayı desteklemeyen geçitleri kaynaksız yanıtlardan ayırıyor. [Geçit entegrasyonunu](connect/VOICE.md) inceleyin. Buradaki kart dosyaları yalnızca bu düzeltmeyi kapsıyor. Derleme için tam kart yazılımı projesi gerekiyor. v0.6.0-dev indirmesi değişmedi.
+- **English** — Fixed a Bluetooth keyboard startup crash. The card speaks pairing instructions, supports numeric comparison and restores keyboard notifications for bonded devices. If Android connects without typing, check **Text input** under **AccessiMind Keys**. Press and release Ctrl alone three times within three seconds to return to the main menu.
+- **Türkçe** — Bluetooth klavye açılışındaki çökme giderildi. Kart eşleştirme adımlarını seslendiriyor, sayısal karşılaştırmayı destekliyor ve kayıtlı cihazlar için klavye bildirimlerini geri yüklüyor. Android bağlandığı hâlde yazamıyorsanız **AccessiMind Keys** altında **Metin girişi** seçeneğini kontrol edin. Ana menüye dönmek için üç saniyede Ctrl tuşuna tek başına üç kez basıp bırakın.
+
+- **English** — W and 4 → 5 now capture and send speech for remote web searches. Connect distinguishes unsupported gateways from answers without sources. See [gateway integration](connect/VOICE.md). The board files here cover selected changes and require the full firmware project to build. The v0.6.0-dev download is unchanged.
+- **Türkçe** — W ve 4 → 5 artık uzak web araması için sesi kaydedip gönderiyor. Connect, aramayı desteklemeyen geçitleri kaynaksız yanıtlardan ayırıyor. [Geçit entegrasyonunu](connect/VOICE.md) inceleyin. Buradaki kart dosyaları belirli değişiklikleri kapsıyor. Derleme için tam kart yazılımı projesi gerekiyor. v0.6.0-dev indirmesi değişmedi.
 
 ## English · First general preview
 

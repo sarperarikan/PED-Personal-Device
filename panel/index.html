@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Oturum aç · AccessiMind OS</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{--ink:#102e30;--muted:#476065;--teal:#006253;--paper:#fff;--line:#c9d8d5;--wash:#f0f5f3;--accent:#cbf0c1;--back:#102f32;--warn:#992c1e;--focus:#0044b4}
+:root.contrast{--ink:#000;--muted:#161616;--teal:#003c26;--line:#222;--wash:#fff;--accent:#ffed87;--back:#000;--warn:#8c0000}
+body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--wash);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;border:1px solid #748987;border-radius:.55rem;padding:.65rem .85rem;max-width:100%;min-height:2.9rem;background:var(--paper);color:var(--ink)}
+button{font-weight:650;cursor:pointer;white-space:normal;line-height:1.4}
+button:hover,summary:hover{background:var(--wash);text-decoration:underline}
+button:disabled{cursor:wait;opacity:.65}
+button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.danger{color:var(--warn);border-color:currentColor}
+button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+:focus-visible,[tabindex="-1"]:focus{outline:.22rem solid var(--focus);outline-offset:3px;box-shadow:0 0 0 6px white}
+:focus{scroll-margin:1rem}
+a{color:var(--teal);text-underline-offset:.18em}
+h1,h2,h3,p,dl,pre{margin:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.025em}
+h1{font-size:clamp(1.7rem,4vw,2.5rem)}h2{font-size:1.32rem}h3{font-size:1.07rem}
+p,dt,small{color:var(--muted)}
+small{font-size:.94rem}
+label{display:block;font-weight:650}
+label:has(input[type=checkbox]){display:flex;gap:.7rem;align-items:center;cursor:pointer;min-height:2.6rem}
+input[type=checkbox]{accent-color:var(--teal);width:1.35rem;height:1.35rem;min-height:auto;flex:none}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:.3rem}
+textarea{resize:vertical}
+input[type=password]{letter-spacing:.08em}
+[aria-invalid=true]{border:2px solid var(--warn)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:1rem}
+section,header,main,aside,footer,nav,form,article{display:block}
+.card,details{padding:clamp(1rem,2.5vw,1.65rem);background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+details details{border-radius:.65rem;padding:1rem}
+summary{cursor:pointer;font-size:1.13rem;font-weight:700;line-height:1.5;min-height:2.4rem;padding:.3rem 0}
+.stack>*+*,details[open]>*+*{margin-top:1rem}
+.row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.skip{position:absolute;top:-10rem;background:white;padding:.8rem;left:1rem;z-index:3}
+.skip:focus{top:1rem}
+#top{background:var(--paper);border-bottom:1px solid var(--line)}
+#top>div,.wrap{max-width:78rem;margin:auto;padding:1rem clamp(1rem,3vw,2.35rem)}
+.brand{font-size:1.28rem;font-weight:750;letter-spacing:-.03em}
+.mark{width:2.25rem;flex:none}
+.wrap{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:clamp(1rem,3vw,2.25rem);padding-block:2rem 4rem}
+.wrap:has(#rail[hidden]){display:block;max-width:35rem;padding-top:clamp(1.5rem,8vh,6rem)}
+#rail{background:var(--back);color:#fff;padding:.8rem;border-radius:1rem;align-self:start}
+#rail button{display:flex;align-items:center;gap:.7rem;background:none;color:white;width:100%;text-align:left;border:none;padding:.75rem;margin-bottom:.25rem}
+#rail button[aria-current]{background:var(--accent);color:var(--ink)}
+#rail button:focus-visible{outline-color:#ffce77;box-shadow:none}
+#rail span,kbd{display:inline-block;border:1px solid currentColor;line-height:1.6;text-align:center;padding:0 .42rem;border-radius:.35rem;font:600 .92em/1.6 system-ui,sans-serif}
+#rail p{color:#dbe9e8;padding:.7rem;font-size:.92rem}
+#rail label{font-size:.94rem;padding:.4rem}
+#rail hr{border:0;border-top:1px solid #5e7576}
+#notice:empty,#alert:empty{display:none}
+#notice,#alert{background:var(--paper);border-inline-start:4px solid var(--teal);padding:.75rem 1rem;margin-bottom:1rem}
+#alert{color:var(--warn);border-color:var(--warn)}
+.hero{background:var(--back);color:#fff;padding:clamp(1rem,3vw,1.8rem);border-radius:1rem}
+.hero p,.hero small{color:#cbdfdf}
+.hero .value{color:var(--accent);font-size:clamp(1.6rem,3.5vw,2.15rem);font-weight:700}
+.hero button{background:var(--accent);color:var(--ink);border-color:transparent}
+.tile{font-weight:700;font-size:1.55rem;font-variant-numeric:tabular-nums}
+.grid.home{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+dl>div,.item{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.65rem 0;border-bottom:1px solid var(--line)}
+dd{margin:0;font-weight:650}
+dl>div:last-child,.item:last-child{border:0}
+ul{list-style:none;padding:0}
+.item button{text-align:left;max-width:100%}
+audio,video,img{max-width:100%;max-height:65vh}
+#pin{font-size:1.55rem;letter-spacing:.35rem}
+#login button{width:100%}
+#login h1{margin-bottom:.6rem}
+@media(max-width:50rem){.wrap{grid-template-columns:1fr;padding-top:1rem}#menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.3rem}#rail p{padding:.3rem}.brand{font-size:1.12rem}#rail button{padding:.45rem}}
+@media(forced-colors:active){button[aria-current],button[aria-pressed=true]{border:3px solid Highlight!important}#rail button{border:1px solid ButtonText}}
+dialog{color:var(--ink);width:min(36rem,94vw);max-height:90vh}dialog::backdrop{background:#102e3099}
+</style>
+</head>
+<body>
+<a id="skip" class="skip" href="#content">İçeriğe geç</a>
+<header id="top"><div class="row spread">
+<div class="brand row"><svg class="mark" role="presentation" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#006253"/><path stroke="#cbf0c1" stroke-width="3.5" stroke-linecap="round" d="M8 18v4m6-10v16m6-21v26m6-21v16m6-10v4"/></svg>AccessiMind OS</div>
+<div class="row"><button type="button" id="narrate" aria-pressed="false">Sesli menü</button><button type="button" id="exit" hidden>Kilitle</button></div>
+</div></header>
+<div class="wrap">
+<aside id="rail" hidden>
+<nav id="menus" aria-label="Ana menü"></nav><hr>
+<label><input type="checkbox" id="shortcuts" checked><span id="shortcutText">Sayı kısayolları</span></label>
+<p id="shortcutHelp">Numarayla seçin, Enter ile açın. Önceki sayfa için Geri Sil tuşunu kullanın.</p>
+</aside>
+<main id="content" tabindex="-1">
+<div id="alert" role="alert" tabindex="-1"></div>
+<div id="notice" role="status"></div>
+<noscript>Paneli kullanmak için JavaScript’i etkinleştirin. <span lang="en">Enable JavaScript to use this panel.</span></noscript>
+<form id="login" class="card stack" autocomplete="off" novalidate>
+<h1 id="signTitle">Yönetim paneli</h1>
+<label id="loginLangLabel" for="loginLang">Panel dili</label>
+<select id="loginLang" autocomplete="off"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option></select>
+<p id="intro">Dört haneli panel kodunu dinlemek için kartta <kbd>0</kbd> veya <kbd>P</kbd> tuşuna üç saniye içinde iki kez basın. Çift basmayı kapattıysanız bir kez basın. Baştaki sıfırları da girin.</p>
+<p id="trust">Yalnızca sertifikasını doğruladığınız kendi cihazınızda oturum açın.</p>
+<label for="pin">Panel kodu</label>
+<input type="password" id="pin" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" required aria-describedby="intro">
+<button class="primary">Oturum aç</button>
+</form>
+<div id="workspace" hidden>
+<div class="row spread"><h1 id="heading" tabindex="-1"></h1><button id="back" type="button">Geri</button></div>
+<div class="stack" id="view" style="margin-top:1.25rem"></div>
+</div>
+</main></div>
+<dialog id="setupWizard" class="card" aria-labelledby="setupStep"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let language=navigator.language.toLowerCase().startsWith('en')?'en':'tr';
+const t=(tr,en)=>language==='en'?en:tr;
+const locale=()=>t('tr-TR','en-US');
+const countText=(n,tr,one,many)=>fmt(n)+t(tr,n===1?one:many);
+let menus=[];
+function setLanguage(code){
+ language=code==='en'?'en':'tr';
+ document.documentElement.lang=language;
+ $('loginLang').value=language;
+ $('skip').textContent=t('İçeriğe geç','Skip to content');
+ $('narrate').textContent=t('Sesli menü','Voice guidance');
+ $('exit').textContent=t('Kilitle','Lock');
+ $('menus').setAttribute('aria-label',t('Ana menü','Main menu'));
+ $('shortcutText').textContent=t('Sayı kısayolları','Number shortcuts');
+ $('shortcutHelp').textContent=t('Numarayla seçin, Enter ile açın. Önceki sayfa için Geri Sil tuşunu kullanın.','Select a number, then press Enter to open. Press Backspace to return.');
+ $('signTitle').textContent=t('Yönetim paneli','Management panel');
+ $('loginLangLabel').textContent=t('Panel dili','Panel language');
+ $('intro').innerHTML=t('Dört haneli panel kodunu dinlemek için kartta <kbd>0</kbd> veya <kbd>P</kbd> tuşuna üç saniye içinde iki kez basın. Çift basmayı kapattıysanız bir kez basın. Baştaki sıfırları da girin.','To hear your four-digit panel PIN, press <kbd>0</kbd> or <kbd>P</kbd> twice within three seconds on the device. Press once if double press is disabled. Include leading zeros.');
+ $('trust').textContent=t('Yalnızca sertifikasını doğruladığınız kendi cihazınızda oturum açın.','Sign in only on your own device after verifying its certificate.');
+ login.querySelector('label[for=pin]').textContent=t('Panel kodu','Panel PIN');
+ login.querySelector('button').textContent=t('Oturum aç','Sign in');
+ $('back').textContent=t('Geri','Back');
+ if(!state)document.title=t('Oturum aç','Sign in')+' · AccessiMind OS';
+ menus=[t("Ana sayfa","Home"),t("Dosyalar","Files"),t("Uygulamalar","Applications"),t("Yapay zekâ","AI"),t("Ayarlar","Settings"),t("Kılavuz","Guide"),t("Hakkında","About"),t("Dil ve giriş","Language and input")];
+ $('menus').replaceChildren();buildMenus();
+}
+const providers={openai:'OpenAI',openclaw:'OpenClaw',hermes:'Hermes'};
+const bytes=s=>new TextEncoder().encode(s).length;
+const node=(tag,text)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+const button=(text,onclick)=>{let b=node('button',text);b.type='button';b.onclick=onclick;return b};
+const fmt=n=>Number.isFinite(n)?n.toLocaleString(locale()):t("Bilinmiyor","Unknown");
+const size=n=>Number.isFinite(n)?n>=1048576?(n/1048576).toLocaleString(locale(),{maximumFractionDigits:2})+' MiB':n>=1024?fmt(Math.round(n/1024))+' KiB':countText(n,' bayt',' byte',' bytes'):t("Bilinmiyor","Unknown");
+const view=$('view'),login=$('login'),notice=$('notice'),alertBox=$('alert');
+let pin='',state=null,current=0,trail=[],speak=false,busy=false,url='',timeout,session=0;
+function announce(s){
+ if(!speak||!s)return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(s);u.lang=locale();speechSynthesis.speak(u);
+}
+function clear(){notice.textContent=alertBox.textContent=''}
+function info(s){clear();notice.textContent=s;announce(s)}
+function error(s){clear();alertBox.textContent=s;alertBox.focus();announce(s)}
+function invalid(id,s){
+ clear();alertBox.textContent=s;
+ const field=$(id);field.setAttribute('aria-invalid','true');field.focus();announce(s);
+}
+document.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
+if(!('speechSynthesis'in window))$('narrate').hidden=true;
+$('narrate').onclick=()=>{
+ speak=!speak;$('narrate').setAttribute('aria-pressed',String(speak));
+ if(!speak)speechSynthesis.cancel();
+ info(speak?t("Türkçe sesli menü açık.","English voice guidance on."):t("Sesli menü kapalı.","Voice guidance off."));
+};
+function revoke(){if(url){URL.revokeObjectURL(url);url=''}}
+function lock(){
+ $('setupWizard').close();$('setupWizard').replaceChildren();
+ session++;pin='';state=null;trail=[];current=0;clearTimeout(timeout);
+ clear();revoke();view.replaceChildren();login.reset();$('loginLang').value=language;
+ $('rail').hidden=$('workspace').hidden=$('exit').hidden=true;
+ document.title=t("Oturum aç · AccessiMind OS","Sign in · AccessiMind OS");
+ login.hidden=false;$('pin').focus();
+}
+$('exit').onclick=lock;
+window.addEventListener('pagehide',lock);
+function deviceError(message){
+ if(language==='tr')return message;
+ const known={
+ 'SD kart bulunamadı.':'SD card not found.',
+ 'Geçersiz veri.':'Invalid data.',
+ 'Eksik veya geçersiz alan.':'Missing or invalid field.',
+ 'Geçersiz seçenek.':'Invalid option.',
+ 'Ayarlar belleğe yazılamadı.':'Could not save settings.',
+ 'Geçersiz geçit adresi.':'Invalid gateway address.',
+ 'Geçit anahtarı geçersiz.':'Invalid gateway key.',
+ 'Geçersiz profil.':'Invalid profile.',
+ 'Geçersiz port.':'Invalid port.',
+ 'Önce bir asistan eşleştirin.':'Pair an assistant first.',
+ 'Bu asistan eşleştirilmedi.':'This assistant has not been paired.',
+ 'Yerel ağ adresini veya HTTPS alan adını kontrol edin.':'Check the local address or HTTPS domain.',
+ 'Uzak sunucu için bir alan adı gerekli.':'A remote server requires a domain name.',
+ 'Sunucuyu yeniden seçin ve dört rakam girin.':'Select the server again and enter four digits.',
+ 'Sunucuya bağlanılamadı. Adresi ve sertifikayı kontrol edin.':'Connection failed. Check the address and certificate.',
+ 'Sertifika okunamadı.':'Could not read certificate.',
+ 'Sunucu kimliği değişti. Eşleştirmeyi yeniden başlatın.':'Server identity changed. Restart pairing.',
+ 'Bağlantı doğrulanamadı.':'Connection verification failed.',
+ 'Kod veya bağlantı geçersiz. Süre dolduysa yeni kod alın.':'Invalid code or connection. If the code expired, request another.',
+ 'Eşleştirme kodu geçersiz.':'Invalid pairing code.',
+ 'Sunucu hazır değil.':'Server is not ready.',
+ 'Geçersiz cihaz anahtarı.':'Invalid device key.',
+ 'Profil kaydedilemedi.':'Could not save the profile.',
+ 'Ağ hazır değil veya aktarım sürüyor.':'Network unavailable or transfer in progress.',
+ 'Dil kaydedilemedi.':'Could not save the language.'
+ };
+ return Object.hasOwn(known,message)?known[message]:'The device could not complete the operation. Check your settings and connection.';
+}
+async function request(path,data=null,raw=false,limit=30000){
+ const id=session;
+ const headers={'X-AccessiMind':'1','X-Panel-Pin':pin},control=new AbortController();
+ const requestTimer=setTimeout(()=>control.abort(),limit);
+ const opts={headers,cache:'no-store',redirect:'error',signal:control.signal,credentials:'omit'};
+ if(data!==null){
+  opts.method='POST';headers['Content-Type']=raw?'application/octet-stream':'application/json';
+  opts.body=raw?data:JSON.stringify(data);
+ }
+ try{
+  const result=await fetch(path,opts);
+  if(result.status===401||result.status===429){
+   lock();throw Error(result.status===429?t("Giriş kilitlendi. Bir dakika bekleyip yeni kod alın.","Sign-in locked. Wait one minute and request a new code."):t("Kod geçersiz veya süresi doldu. Karttan yeni kod alın.","Invalid or expired code. Get a new code from the device."));
+  }
+  if(result.status===503)throw Object.assign(Error(t("Cihaz meşgul. Biraz sonra tekrar deneyin.","Device busy. Try again shortly.")),{retry:true});
+  if(id!==session)throw Error(t("Oturum kapatıldı.","Signed out."));
+  if(path==='/download'&&result.ok)return await result.blob();
+  const j=await result.json();
+  if(id!==session)throw Error(t("Oturum kapatıldı.","Signed out."));
+  if(!result.ok||j.ok===false)throw Error(typeof j.error==='string'?deviceError(j.error):t("İşlem tamamlanamadı.","The operation could not be completed."));
+  return j;
+ }catch(ex){
+  if(ex instanceof TypeError||ex instanceof SyntaxError||ex.name==='AbortError')throw Object.assign(Error(t("Karttan yanıt alınamadı. Ağ bağlantısını kontrol edip yeniden deneyin.","No response from the device. Check your network and try again.")),{retry:true});
+  throw ex;
+ }finally{clearTimeout(requestTimer)}
+}
+async function task(fn){
+ if(busy)return;
+ busy=true;clear();const active=session;
+ $('content').setAttribute('aria-busy','true');
+ try{await fn()}
+ catch(ex){if(active===session||!state&&ex.message!==t("Oturum kapatıldı.","Signed out."))error(ex.message)}
+ finally{busy=false;$('content').removeAttribute('aria-busy')}
+}
+async function action(op,args={}){
+ const id=session;
+ let result=await request('/action',{op,...args});
+ if(!result.pending)return result.data;
+ const job=result.job;
+ if(!job||!['cloud','cloudGet','discover','probe','pair','remember','testConnect','forgetConnect'].includes(op))throw Error(t("İşlem numarası alınamadı.","No operation ID received."));
+ const until=Date.now()+90000;
+ info(t("Güvenli sunucu bağlantısı kuruluyor. Bu işlem sırasında panel kısa süreyle duraklar.","Connecting securely to the server. The panel will pause briefly."));
+ while(Date.now()<until){
+  await new Promise(resolve=>setTimeout(resolve,3000));
+  if(id!==session)throw Error(t("Oturum kapatıldı.","Signed out."));
+  const rest=until-Date.now();
+  if(rest<=0)break;
+  try{
+   result=await request('/action',{op:'cloudResult',job},false,Math.min(rest,2800));
+   if(!result.pending)return result.data;
+  }catch(ex){if(!ex.retry)throw ex}
+ }
+ throw Error(t("Sunucu işlemi zamanında doğrulanamadı. Yeniden denemeden önce kayıtlı bilgileri kontrol edin.","The server operation timed out. Check the saved data before retrying."));
+}
+login.onsubmit=e=>{
+ e.preventDefault();if(busy)return;
+ if(location.protocol!=='https:')return error(t("Kartın HTTPS adresini açın.","Open the HTTPS address of your device."));
+ if(!/^[0-9]{4}$/.test($('pin').value))return invalid('pin',t("Dört rakam girin.","Enter four digits."));
+ pin=$('pin').value;login.reset();$('loginLang').value=language;
+ task(async()=>{
+  const active=session;
+  const data=await request('/state');
+  if(active!==session)return;
+  if(!data.version)throw Error(t("Cihaz bilgileri alınamadı.","Could not read device information."));
+  state=data;setLanguage(state.language||language);clearTimeout(timeout);
+  timeout=setTimeout(()=>{lock();error(t("Güvenlik için panel kilitlendi. Tekrar giriş yapın.","The panel locked for security. Sign in again."))},15*60*1000);
+  login.hidden=true;$('workspace').hidden=$('rail').hidden=$('exit').hidden=false;
+  document.documentElement.classList.toggle('contrast',!!state.contrast);go(0);if(state.setupComplete===false)wizard();
+ });
+};
+if(location.protocol!=='https:'){$('pin').disabled=true;login.querySelector('button').disabled=true;error(t("Bu panel yalnızca kartın HTTPS adresinde çalışır.","This panel works only at the HTTPS address of your device."))}
+function buildMenus(){
+menus.forEach((title,i)=>{
+ const b=button('',()=>{if(!busy)go(i)});
+ b.append(node('span',i+1),document.createTextNode(' '+title));b.id='menu'+i;
+ b.onfocus=()=>announce((i+1)+'. '+title+t(". Açmak için Enter.",". Press Enter to open."));
+ $('menus').append(b);
+});
+}
+$('loginLang').onchange=()=>{
+ clear();setLanguage($('loginLang').value);
+ if(location.protocol!=='https:')error(t('Bu panel yalnızca kartın HTTPS adresinde çalışır.','This panel works only at the HTTPS address of your device.'));
+ else info(t('Panel dili Türkçe.','Panel language set to English.'));
+};
+setLanguage(language);
+function go(i,save=true){
+ if(!state)return;
+ if(current!==i&&save){trail.push(current);if(trail.length>25)trail.shift()}
+ current=i;clear();revoke();view.replaceChildren();
+ menus.forEach((_,k)=>{const b=$('menu'+k);if(i===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('back').hidden=!trail.length;
+ $('heading').textContent=menus[i];document.title=menus[i]+' · AccessiMind OS';
+ [home,files,apps,ai,settings,guide,about,inputPage][i]();
+ $('heading').focus();announce(menus[i]);
+}
+$('back').onclick=()=>{if(!busy&&trail.length)go(trail.pop(),false)};
+document.addEventListener('keydown',e=>{
+ if($('setupWizard').open||!state||busy||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||e.defaultPrevented||e.target.matches('input,textarea,select,[contenteditable],video,audio'))return;
+ if(/^[1-8]$/.test(e.key)&&$('shortcuts').checked){e.preventDefault();$('menu'+(Number(e.key)-1)).focus()}
+ else if(e.key==='Backspace'&&trail.length){e.preventDefault();$('back').click()}
+});
+function stats(id,pairs){
+ const dl=$(id);
+ for(const [label,value] of pairs){
+  const row=node('div');row.append(node('dt',label),node('dd',value??t("Bilinmiyor","Unknown")));dl.append(row);
+ }
+}
+function setupButton(){
+ const b=button(t('Kurulum sihirbazı','Setup wizard'),()=>{if(!busy)wizard()});
+ b.id='setupStart';view.prepend(b);
+}
+function wizard(){
+ const dialog=$('setupWizard'),active=session;
+ const draft={language,doublePress:state.doublePress??true,speaking:state.speaking??true};
+ const w=(tr,en)=>draft.language==='en'?en:tr;
+ const on=value=>value?w('Açık','On'):w('Kapalı','Off');
+ let step=0,after='',saving=false;
+ const leave=()=>{if(!saving){dialog.close();dialog.replaceChildren()}};
+ dialog.oncancel=e=>{e.preventDefault();leave()};
+ function display(){
+  dialog.lang=draft.language;
+  const titles=[w('Dil','Language'),w('Tuşlar ve ses','Keys and speech'),w('Bağlantılar','Connections'),w('Onay','Review')];
+  const title=w('Kurulum sihirbazı','Setup wizard')+' · '+(step+1)+'/4 · '+titles[step];
+  const heading=node('h2',title);heading.id='setupStep';heading.tabIndex=-1;
+  const form=node('form');form.className='stack';form.append(heading);
+  dialog.replaceChildren(form);
+  function select(id,label,options,value){
+   const l=node('label',label),s=node('select');l.htmlFor=s.id=id;
+   for(const [v,name] of options){
+    const o=new Option(name,v);if(id==='setupLang')o.lang=v;s.add(o);
+   }
+   s.value=value;form.append(l,s);return s;
+  }
+  function check(key,label,hint){
+   const l=node('label'),c=node('input'),p=node('p',hint);
+   c.type='checkbox';c.id='setup'+key;c.checked=draft[key];
+   c.setAttribute('aria-describedby',p.id=c.id+'Hint');
+   c.onchange=()=>draft[key]=c.checked;
+   l.append(c,document.createTextNode(label));form.append(l,p);
+  }
+  const keys=w('Fiziksel tuşlarda çift basma','Double press for physical keys');
+  const speech=w('Kartta sesli yönlendirme','Voice guidance on the device');
+  const destinations=[['',w('Mevcut ayarları koru','Keep current settings')],['discover',w('OpenClaw veya Hermes eşleştir','Pair OpenClaw or Hermes')],['key',w('OpenAI anahtarını ayarla','Set up an OpenAI key')],['ssid',w('Wi-Fi ağını değiştir','Change Wi-Fi network')]];
+  if(step===0){
+   select('setupLang','Dil / Language',[['tr','Türkçe'],['en','English']],draft.language);
+   form.append(node('p',w('Seçtiğiniz dil sonraki adımda kullanılır. Tercihler yalnızca son adımda kaydedilir.','The next step uses your chosen language. Preferences are saved only at the final step.')));
+  }else if(step===1){
+   check('doublePress',keys,w('Açıksa üç saniye içinde aynı tuşa iki kez basın. Kapalıysa bir kez basın.','When on, press a key twice within three seconds. When off, press once.'));
+   check('speaking',speech,w('Kapalıysa kart menüleri seslendirmez.','Turning this off silences spoken menus on the device.'));
+  }else if(step===2){
+   const dl=node('dl');dl.id='setupStatus';form.append(dl);
+   const configured=state.agent==='openai'?state.hasKey:state[state.agent]?.hasToken;
+   stats('setupStatus',[['Wi-Fi',state.wifi?state.ssid:w('Bağlı değil','Disconnected')],[w('Seçili asistan','Selected assistant'),providers[state.agent]||'—'],[w('Yapılandırma','Configuration'),configured?w('Kayıtlı','Saved'):w('Eksik','Incomplete')]]);
+   form.append(node('p',w('Bağlantı sınanmadı. İsterseniz kaydettikten sonra ilgili ayarı açıp kurulumu sürdürebilirsiniz.','Connection not tested. You can open a settings page after saving to finish setup.')));
+   select('setupAfter',w('Kayıttan sonra','After saving'),destinations,after).onchange=e=>after=e.target.value;
+  }else{
+   const dl=node('dl');dl.id='setupSummary';form.append(dl);
+   stats('setupSummary',[[titles[0],w('Türkçe','English')],[keys,on(draft.doublePress)],[speech,on(draft.speaking)],[w('Sonraki işlem','Next action'),destinations.find(x=>x[0]===after)[1]]]);
+   form.append(node('p',w('Wi-Fi ve asistan bilgileri değişmez. Sayfadaki kaydedilmemiş düzenlemeler silinir.','Wi-Fi and assistant credentials stay unchanged. Unsaved edits on the page will be discarded.')));
+  }
+  const feedback=node('div');feedback.setAttribute('role','alert');feedback.tabIndex=-1;
+  const row=node('div');row.className='row';
+  const next=node('button',step===3?w('Kaydet ve bitir','Save and finish'):w('İleri','Next'));
+  next.id='setupNext';next.className='primary';next.type='submit';row.append(next);
+  if(step){const back=button(w('Geri','Back'),()=>{step--;display()});back.id='setupBack';row.append(back)}
+  const cancel=button(w('İptal','Cancel'),leave);cancel.id='setupCancel';row.append(cancel);
+  form.append(feedback,row);
+  form.onsubmit=async e=>{
+   e.preventDefault();if(saving||busy)return;
+   if(!step)draft.language=$('setupLang').value;
+   if(step<3){step++;display();return}
+   saving=true;
+   for(const b of row.children)b.disabled=true;
+   feedback.textContent=w('Kaydediliyor…','Saving…');
+   try{
+    const result=await action('wizard',draft);
+    if(active!==session)return;
+    if(result?.setupComplete!==true)throw Error(w('Kayıt doğrulanamadı.','Save not confirmed.'));
+    Object.assign(state,draft,{setupComplete:true,languageChosen:true});
+    saving=false;leave();setLanguage(draft.language);
+    go(after?(after==='ssid'?4:3):current);
+    $(after||'setupStart').focus();
+    info(t('Kurulum tercihleri kaydedildi.','Setup preferences saved.'));
+   }catch(ex){
+    if(active!==session)return;
+    saving=false;for(const b of row.children)b.disabled=false;
+    feedback.textContent=language===draft.language?ex.message:w('Kayıt doğrulanamadı. Bağlantıyı kontrol edip tekrar deneyin.','Save not confirmed. Check your connection and try again.');
+    feedback.focus();
+   }
+  };
+  if(!dialog.open)dialog.showModal();
+  heading.focus();
+  if(speak){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(title);u.lang=w('tr-TR','en-US');speechSynthesis.speak(u)}
+ }
+ display();
+}
+function home(){
+ view.innerHTML=`<section class="hero stack"><div class="row spread"><h2>Cardputer-ADV</h2><button id="refresh">${t("Bilgileri yenile","Refresh details")}</button></div><div class="grid home" id="summary"></div></section><div class="grid"><section class="card stack"><h2>${t("Bağlantılar","Connections")}</h2><dl id="connectivity"></dl><button id="netGo">${t("Ağ ayarlarını aç","Open network settings")}</button></section><section class="card stack"><h2>${t("Sistem","System")}</h2><dl id="hardware"></dl><button id="aiGo">${t("Yapay zekâyı yönet","Manage AI")}</button></section></div><p id="asof"></p>`;
+ const s=state;
+ for(const [label,value] of [[t("Pil","Battery"),Number.isFinite(s.battery)&&s.battery>=0?(s.battery/100).toLocaleString(locale(),{style:'percent',maximumFractionDigits:0,minimumFractionDigits:0}):t("Bilinmiyor","Unknown")],[t("Boş RAM","Free RAM"),size(s.heap)],[t("Etkin sağlayıcı","Active provider"),providers[s.agent]||t("Seçilmedi","None selected")]]){
+  const d=node('div'),p=node('p',value);p.className='value';d.append(node('small',label),p);$('summary').append(d);
+ }
+ stats('connectivity',[['Wi-Fi',s.wifi?s.ssid:t("Bağlı değil","Disconnected")],[t("IP adresi","IP address"),s.ip||location.hostname],[t("Sinyal","Signal"),s.wifi&&Number.isFinite(s.rssi)?s.rssi+' dBm':'—'],['USB',s.usb?t("Bağlı","Connected"):t("Bağlı değil","Disconnected")],[t("Ağ paylaşımı","Network sharing"),s.router?t("Açık","On"):t("Kapalı","Off")]]);
+ stats('hardware',[[t("Sürüm","Version"),s.version],[t("İşlemci","Processor"),s.chip],[t("Saat hızı","Clock speed"),s.cpuMHz?fmt(s.cpuMHz)+' MHz':'—'],[t("Flaş kapasitesi","Flash capacity"),size(s.flashBytes)],[t("Yazılım boyutu","Firmware size"),size(s.appBytes)],[t("Çalışma süresi","Uptime"),Number.isFinite(s.uptime)?Math.floor(s.uptime/3600)+t(" sa "," h ")+Math.floor(s.uptime/60%60)+t(" dk "," min ")+(s.uptime%60)+t(" sn"," s"):'—']]);
+ $('asof').textContent=t("Son okuma ","Last updated ")+new Date().toLocaleTimeString(locale())+'.';
+ $('refresh').onclick=()=>task(async()=>{const s=await request('/state');if(!state)return;state=s;setLanguage(s.language||language);go(0,false);$('refresh').focus();info(t("Cihaz bilgileri yenilendi.","Device information refreshed."))});
+ setupButton();
+ $('netGo').onclick=()=>go(4);$('aiGo').onclick=()=>go(3);
+}
+
+const safeName=s=>s&&s.trim()===s&&!/[\\/\u0000-\u001f]/u.test(s)&&s!=='.'&&s!=='..';
+function files(){
+ const kinds={text:t("Metin","Text"),audio:t("Ses","Audio"),video:'Video',image:t("Görüntü","Image"),document:t("Belge","Document"),archive:t("Arşiv","Archive"),lua:'Lua',binary:t("Dosya","File"),folder:t("Klasör","Folder")};
+
+ view.innerHTML=`<section class="card stack"><h2>${t("Depolama alanı","Storage")}</h2>
+ <div class="row"><button id="internal">${t("Dahili","Internal storage")}</button><button id="sd">${t("SD kart","SD card")}</button><button id="up" disabled>${t("Üst klasör","Parent folder")}</button></div>
+ <h3 id="folder" tabindex="-1">${t("Bir depolama alanı seçin.","Choose a storage location.")}</h3>
+ <ul id="entries" aria-labelledby="folder"></ul>
+ <div id="output" hidden tabindex="-1" class="stack"></div>
+ <div class="stack" id="modify" hidden>
+ <form id="mkdir" class="stack"><label for="newDir">${t("Yeni klasör adı","New folder name")}</label><input id="newDir" required maxlength="80" autocomplete="off"><button>${t("Klasör oluştur","Create folder")}</button></form>
+ <form id="upload" class="stack"><label for="file">${t("Seçili klasöre dosya yükle","Upload a file to the selected folder")}</label><p id="limit">${t("En fazla 64 KiB. Aynı adlı bir dosyanın üzerine yazılmaz.","Maximum 64 KiB. Existing files with the same name will be kept.")}</p><input id="file" type="file" required aria-describedby="limit"><button class="primary">${t("Dosyayı yükle","Upload file")}</button></form></div></section>
+ <details><summary>${t("Dahili depolamayı başlat","Initialize internal storage")}</summary><p>${t("Yalnızca dahili depolama bağlanamıyorsa kullanın. Biçimlendirme bu alandaki dosyaları siler. Önce yedek alın.","Use only if internal storage cannot be mounted. Formatting erases all files in this area. Back up your files first.")}</p><button id="format" class="danger">${t("Dahili alanı biçimlendir","Format internal storage")}</button></details>`;
+ let path='';
+ const output=$('output');
+ function show(name){
+  revoke();output.hidden=false;output.replaceChildren(node('h3',name));output.focus();
+ }
+ function textFile(full,op){
+  task(async()=>{
+   const data=await action(op,{path:full});if(!output.isConnected)return;
+   show(full);output.append(node('pre',String(data??'')));
+   if(op==='run')info(t("Lua işlemi tamamlandı.","Lua operation complete."));
+  });
+ }
+ function download(full,name,kind){
+  task(async()=>{
+   const blob=await request('/download',{path:full},false,300000);
+   if(!output.isConnected)return;
+   show(name);
+   const ext=name.split('.').pop().toLowerCase();
+   const types={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',bmp:'image/bmp',wav:'audio/wav',mp3:'audio/mpeg',ogg:'audio/ogg',flac:'audio/flac',m4a:'audio/mp4',mp4:'video/mp4',webm:'video/webm'};
+   const mime=Object.hasOwn(types,ext)?types[ext]:'application/octet-stream';
+   url=URL.createObjectURL(new Blob([blob],{type:mime}));
+   const link=node('a',t(name+' dosyasını indir','Download '+name));link.href=url;link.download=name;output.append(link);
+   if(mime.startsWith('image/')){
+    const img=node('img');img.src=url;img.alt=t("Görüntü ön izlemesi, ","Image preview, ")+name;output.append(img);
+   }else if(mime.startsWith('audio/')||mime.startsWith('video/')){
+    const media=node(mime.split('/')[0]);media.src=url;media.controls=true;media.preload='metadata';media.setAttribute('aria-label',name);output.append(media);
+   }
+   output.append(button(t("Ön izlemeyi kapat","Close preview"),()=>{output.replaceChildren();output.hidden=true;revoke();$('folder').focus()}));
+   info(t("Dosya hazır. ","File ready. ")+size(blob.size));
+  });
+ }
+ async function list(dir){
+  const data=await action('list',{path:dir});if(!output.isConnected)return;
+  if(!Array.isArray(data))throw Error(t("Klasör listesi alınamadı.","Could not list the folder."));
+  path=dir;
+  revoke();output.replaceChildren();output.hidden=true;
+  $('internal').setAttribute('aria-pressed',String(path.startsWith('/internal')));
+  $('sd').setAttribute('aria-pressed',String(path.startsWith('/sd')));
+  $('folder').textContent=path;$('folder').focus();$('up').disabled=dir.lastIndexOf('/')===0;
+  $('modify').hidden=false;$('entries').replaceChildren();
+  for(const {name,kind,dir,size:n} of data){
+   if(!safeName(name))continue;
+   const full=path+'/'+name;
+   const li=node('li');li.className='item';
+   const box=node('div');box.className='row';
+   if(dir)box.append(button(t(name+' klasörünü aç','Open folder '+name),()=>task(()=>list(full))));
+   else{
+    const label=node('strong',name);
+    box.append(label,node('small',(kinds[kind]||t("Dosya","File"))+' · '+size(n)));
+   }
+   li.append(box);
+   if(dir){
+    const remove=button(t("Boş klasörü sil · ","Delete empty folder · ")+name,()=>task(async()=>{
+     if(!confirm(t(full+' klasörü silinsin mi?','Delete folder '+full+'?')))return;
+     await action('rmdir',{path:full});await list(path);info(t("Klasör silindi.","Folder deleted."));
+    }));remove.className='danger';li.append(remove);
+   }else{
+    const tools=node('div');tools.className='row';
+    const add=(text,fn)=>{
+     const b=button(text,fn);b.setAttribute('aria-label',text+' · '+name);tools.append(b);return b;
+    };
+    if(['text','lua'].includes(kind))add(t("Oku","Read"),()=>textFile(full,'read'));
+    if(kind==='lua'||/\.lua$/i.test(name))add(t("Çalıştır","Run"),()=>{
+     if(confirm(t('Yalnızca güvendiğiniz Lua uygulamalarını çalıştırın. '+name+' çalıştırılsın mı?','Run only trusted Lua apps. Run '+name+'?')))textFile(full,'run');
+    });
+    if(/\.wav$/i.test(name))add(t("Kartta çal","Play on device"),()=>task(async()=>{await action('play',{path:full});info(t("Ses isteği karta iletildi.","Audio request sent to the device."))}));
+    add(['audio','image','video'].includes(kind)?t("Ön izle ve indir","Preview and download"):t("İndirmeye hazırla","Prepare download"),()=>download(full,name,kind));
+    add(t("Sil","Delete"),()=>task(async()=>{
+     if(!confirm(t(full+' kalıcı olarak silinsin mi?','Permanently delete '+full+'?')))return;
+     await action('delete',{path:full});await list(path);info(t("Dosya silindi.","File deleted."));
+    })).className='danger';
+    li.append(tools);
+   }
+   $('entries').append(li);
+  }
+  if(!$('entries').children.length)$('entries').append(node('li',t("Bu klasör boş.","This folder is empty.")));
+  info(countText(data.length,' öğe listelendi.',' item listed.',' items listed.'));
+ }
+ for(const key of ['sd','internal'])$(key).onclick=()=>task(()=>list('/'+key));
+ $('up').onclick=()=>task(()=>list(path.slice(0,path.lastIndexOf('/'))));
+ $('mkdir').onsubmit=e=>{
+  e.preventDefault();const name=$('newDir').value;
+  if(!safeName(name))return invalid('newDir',t("Klasör adı geçersiz.","Invalid folder name."));
+  task(async()=>{await action('mkdir',{path:path+'/'+name});$('newDir').value='';await list(path);info(t("Klasör oluşturuldu.","Folder created."))});
+ };
+ $('upload').onsubmit=e=>{
+  e.preventDefault();const f=$('file').files[0];
+  if(!f||!safeName(f.name)||!f.size||f.size>65536)return invalid('file',t("Geçerli adla 1 bayt ile 64 KiB arasında bir dosya seçin.","Choose a file with a valid name and a size between 1 byte and 64 KiB."));
+  task(async()=>{await request('/upload?path='+encodeURIComponent(path+'/'+f.name),f,true);$('file').value='';await list(path);info(t("Dosya yüklendi.","File uploaded."))});
+ };
+ $('format').onclick=()=>task(async()=>{
+  if(!confirm(t("Dahili dosyalar kaybolabilir. Biçimlendirme başlatılsın mı?","You may lose your internal files. Start formatting?")))return;
+  await action('format',{path:'/internal'});await list('/internal');info(t("Dahili alan hazır.","Internal storage is ready."));
+ });
+}
+function apps(){
+ view.innerHTML=`<section class="card stack"><h2>${t("Kızılötesi kumandalar","Infrared remotes")}</h2>
+ <p>${t("NEC uyumlu cihazlar için her işlevi ayrı bir adla kaydedin. Kartta yalnızca verici var. Kumanda kodlarını cihazınızın kılavuzundan alın.","Save each function of your NEC-compatible device under a separate name. This device can only transmit. Look up the remote codes in the manual.")}</p>
+ <button id="irList">${t("Kayıtlı tuşları getir","List saved buttons")}</button>
+ <ul id="remotes"></ul>
+ <form id="remote" class="stack">
+ <label for="irName">${t("Tuş adı","Button name")}</label><input id="irName" autocomplete="off" required maxlength="40" aria-describedby="irHint">
+ <p id="irHint">${t("Örneğin Salon TV güç. En fazla 40 bayt. Aynı adla kaydederseniz mevcut tuş güncellenir.","For example, Living room TV power. Maximum 40 bytes. Saving the same name updates the existing button.")}</p>
+ <div class="grid"><label>${t("Adres (0–65535)","Address (0–65535)")}<input id="irAddress" type="number" required min="0" max="65535" step="1"></label><label>${t("Komut (0–255)","Command (0–255)")}<input id="irCommand" type="number" required min="0" max="255" step="1"></label></div>
+ <button class="primary">${t("Tuşu kaydet","Save button")}</button>
+ </form></section>
+ <section class="card stack"><h2>${t("Lua uygulamaları","Lua applications")}</h2>
+ <p>${t("Dosyalar bölümünden dahili belleğe veya SD karta bir .lua dosyası yükleyin. Kaynağı gözden geçirip dosyanın yanındaki Çalıştır düğmesine basın.","In Files, upload a .lua file to internal storage or an SD card. Review the source and select Run next to the file.")}</p>
+ <pre>${t("print(\"Merhaba\")","print(\"Hello\")")}</pre>
+ <button id="gotoFiles">${t("Dosyaları aç","Open files")}</button></section>
+ <section class="card stack"><h2>${t("Bulut dosyaları","Cloud files")}</h2>
+ <p>${t("Açık TLS yükseltmesi kullanan FTPS sunucunuzdaki dosyaları listeleyin. Düz FTP kullanılmaz. Parolayı yalnızca güvendiğiniz cihazda girin.","List files on an FTPS server that supports explicit TLS. Plain FTP is disabled. Enter your password only on a trusted device.")}</p>
+ <form id="cloudForm" autocomplete="off" class="stack">
+ <div class="grid"><label>${t("FTPS sunucusu (alan adı)","FTPS server (domain name)")}<input id="ftHost" required maxlength="128" autocapitalize="none" spellcheck="false"></label><label>Port<input id="ftPort" type="number" required min="1" max="65535" value="21"></label></div>
+ <label for="ftUser">${t("Kullanıcı adı","Username")}</label><input id="ftUser" required maxlength="128" autocapitalize="none" spellcheck="false">
+ <label for="ftPass">${t("FTPS parolası","FTPS password")}</label><input id="ftPass" type="password" required maxlength="256" autocomplete="new-password">
+ <label for="ftPath">${t("Uzak dizin","Remote directory")}</label><input id="ftPath" value="/" required maxlength="192" spellcheck="false">
+ <button class="primary">${t("Uzak dizini listele","List remote directory")}</button></form>
+ <label for="target">${t("İçe aktarma konumu","Import location")}</label><select id="target"><option value="/internal">${t("Dahili","Internal storage")}</option><option value="/sd">${t("SD kart","SD card")}</option></select>
+ <small>${t("En fazla 8 KiB. İçe aktarma için FTPS parolasını tekrar girin.","Maximum 8 KiB. Enter your FTPS password again to import.")}</small>
+ <ul id="cloudFiles"></ul></section>`;
+ async function keys(){
+  const rows=await action('irList');if(!$('remotes'))return;
+  if(!Array.isArray(rows))throw Error(t("Kumanda tuşları listelenemedi.","Could not list remote buttons."));
+  $('remotes').replaceChildren();
+  for(const r of rows){
+   const li=node('li');li.className='item';
+   const send=button(t("Gönder · ","Send · ")+r.name,()=>task(async()=>{await action('irSend',{name:r.name});info(t("Komut gönderildi.","Command sent."))}));
+   const edit=button(t("Düzenle · ","Edit · ")+r.name,()=>{
+    $('irName').value=r.name;$('irAddress').value=r.address;$('irCommand').value=r.command;$('irName').focus();
+   });
+   const del=button(t("Sil · ","Delete · ")+r.name,()=>task(async()=>{
+    if(!confirm(t(r.name+' silinsin mi?','Delete '+r.name+'?')))return;
+    await action('irDelete',{name:r.name});await keys();$('irList').focus();info(t("Kumanda tuşu silindi.","Remote button deleted."));
+   }));del.className='danger';
+   li.append(node('strong',r.name),node('small',t("Adres ","Address ")+r.address+t(" · Komut "," · Command ")+r.command),send,edit,del);$('remotes').append(li);
+  }
+  info(rows.length?countText(rows.length,' tuş listelendi.',' button listed.',' buttons listed.'):t("Henüz kayıtlı tuş yok.","No saved buttons yet."));
+ }
+ $('irList').onclick=()=>task(keys);
+ $('remote').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('irName').value.trim();
+  if(!name||bytes(name)>40||/["\\]/.test(name))return invalid('irName',t("Geçerli bir tuş adı girin. En fazla 40 bayt.","Enter a valid button name of up to 40 bytes."));
+  task(async()=>{await action('irSave',{name,address:Number($('irAddress').value),command:Number($('irCommand').value)});await keys();info(t("Kumanda tuşu kaydedildi.","Remote button saved."))});
+ };
+ $('gotoFiles').onclick=()=>go(1);
+ const cloud=$('cloudForm');
+ for(const f of ['ftHost','ftPort','ftUser','ftPath'])$(f).oninput=()=>{$('cloudFiles').replaceChildren();$('ftPass').value=''};
+ cloud.onsubmit=e=>{
+  e.preventDefault();
+  const host=$('ftHost').value.trim(),port=Number($('ftPort').value),user=$('ftUser').value,path=$('ftPath').value.trim();
+  if(!/^[a-z0-9.-]+$/i.test(host)||/^[0-9.]+$/.test(host))return invalid('ftHost',t("Sunucunun alan adını protokol olmadan girin.","Enter the server domain without the protocol."));
+  if(!path.startsWith('/')||path.split('/').includes('..'))return invalid('ftPath',t("Dizin / ile başlamalı.","The directory must start with /."));
+  task(async()=>{
+   const password=$('ftPass').value;$('ftPass').value='';$('cloudFiles').replaceChildren();
+   const rows=await action('cloud',{host,port,user,password,path});
+   if(!cloud.isConnected)return;
+   if(!Array.isArray(rows))throw Error(t("Uzak liste alınamadı.","Could not retrieve the remote list."));
+   for(const r of rows){
+    if(!safeName(r.name))continue;
+    const li=node('li');li.className='item';
+    const remote=path.replace(/\/$/,'')+'/'+r.name;
+    const b=button((r.dir?t("Dizini seç · ","Select directory · "):t("İçe aktar · ","Import · "))+r.name,()=>{
+     if(r.dir){$('ftPath').value=remote;$('ftPath').dispatchEvent(new Event('input'));$('ftPass').focus();return}
+     if(!$('ftPass').value)return invalid('ftPass',t("İçe aktarmak için parolayı tekrar girin.","Enter your password again to import."));
+     task(async()=>{
+      const password=$('ftPass').value;$('ftPass').value='';
+      const destination=$('target').value+'/'+r.name;
+      await action('cloudGet',{host,port,user,password,path:remote,destination});info(t("İçe aktarıldı. ","Imported. ")+destination);
+     });
+    });
+    li.append(b);if(!r.dir)li.append(node('small',size(r.size)));$('cloudFiles').append(li);
+   }
+   info(countText(rows.length,' uzak öğe bulundu.',' remote item found.',' remote items found.'));
+  });
+ };
+}
+
+function base(){
+ return {ssid:state.ssid||'',password:'',key:'',persona:state.persona||'',memory:state.memory||'',clearHistory:false,forgetKey:false};
+}
+function connectPanel(renderAgents){
+ const form=$('pairForm'),servers=$('servers'),saved=$('savedServer');
+ let target,origin;
+ function resetPair(){
+  target=null;form.hidden=true;form.reset();
+  form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+ }
+ const endpoint=s=>providers[s.provider]+' · '+s.host+':'+s.port;
+ function probe(s,trigger,local){
+  task(async()=>{
+   resetPair();
+   const {fingerprint,local:isLocal}=await action('probe',s);
+   if(isLocal!==local||!/^[A-F0-9]{12}$/i.test(fingerprint))throw Error(t("Sunucu kimliği doğrulanamadı. Adresi kontrol edin.","Server identity could not be verified. Check the address."));
+   origin=trigger;target={...s,fingerprint};
+   $('pairTitle').textContent=endpoint(s);
+   $('identity').hidden=!local;
+   $('fingerprint').textContent=local?fingerprint.split('').join(' '):'';
+   form.hidden=false;
+   (local?$('verified'):$('pairCode')).focus();
+   info(local?t("Sunucuda gösterilen kimlikle karşılaştırın. Parmak izi ","Compare this with the ID shown on the server. Fingerprint ")+$('fingerprint').textContent+'.':t("HTTPS sertifikası doğrulandı. Tek kullanımlık kodu girin.","HTTPS certificate verified. Enter the single-use code."));
+  });
+ }
+ function serverButton(s,local){
+  const b=button(t(endpoint(s)+' ile eşleştir','Pair with '+endpoint(s)),()=>probe(s,b,local));return b;
+ }
+ function render(){
+  const profiles=$('profiles');profiles.replaceChildren();saved.replaceChildren();
+  const s=state.connect;
+  if(s?.host)saved.append(serverButton({host:s.host,port:s.port,provider:s.provider},false));
+  for(const provider of ['openclaw','hermes']){
+   const p=state[provider];if(!p?.paired)continue;
+   const name=providers[provider];
+   const test=button(t(name+' bağlantısını sına','Test '+name+' connection'),()=>task(async()=>{
+    await action('testConnect',{provider});info(name+t(" bağlantısı başarılı."," connection successful."));
+   }));
+   test.id='test'+provider;
+   const forget=button(t(name+' eşleşmesini kaldır','Unpair '+name),()=>task(async()=>{
+    if(!confirm(t(name+' profili karttan kaldırılsın mı? Sunucudaki izni ayrıca revoke komutuyla iptal edin.','Remove the '+name+' profile from this device? Also run revoke on the server to remove permission.')))return;
+    await action('forgetConnect',{provider});await refresh();
+    $('discover').focus();info(name+t(" profili karttan kaldırıldı. Sunucudaki izni ayrıca iptal edin."," profile removed from the device. Revoke access on the server separately."));
+   }));
+   profiles.append(node('p',name+' · '+p.host+(state.agent===provider?t(" · Etkin"," · Active"):t(" · Eşleşti"," · Paired"))),test,forget);
+  }
+ }
+ async function refresh(){
+  resetPair();state=await request('/state');renderAgents();render();
+ }
+ $('discover').onclick=()=>task(async()=>{
+  resetPair();servers.replaceChildren();info(t("Aynı ağdaki geçitler aranıyor.","Searching for gateways on the same network."));
+  const result=await action('discover');
+  for(const {provider,host,port} of result.servers)servers.append(serverButton({provider,host,port},true));
+  servers.firstElementChild?.focus();
+  info(servers.childElementCount?countText(servers.childElementCount,' sunucu bulundu. Güvendiğiniz sunucuyu seçin.',' server found. Select a trusted server.',' servers found. Select a trusted server.'):t("Sunucu bulunamadı. Geçidin açık ve kartla aynı ağda olduğunu kontrol edin.","No server found. Check that the gateway is running and connected to the same network as the device."));
+ });
+ $('remoteForm').onsubmit=e=>{
+  e.preventDefault();if(busy)return;resetPair();
+  const address=$('connectUrl').value.trim();
+  let u;
+  try{u=new URL(address)}catch{}
+  if(!u||!/^https:\/\/[a-z0-9.-]+(:[0-9]{1,5})?\/?$/i.test(address)||!u.hostname.includes('.')||/^[0-9.]+$/.test(u.hostname)||u.port==='0')
+   return invalid('connectUrl',t("Yalnızca HTTPS alan adı ve varsa port girin. Örnek https://ses.example.org","Enter only the HTTPS domain and optional port, for example https://voice.example.org"));
+  const s={provider:$('connectProvider').value,host:u.hostname,port:Number(u.port||443)};
+  task(async()=>{
+   await action('remember',s);state.connect=s;render();
+   saved.firstElementChild.focus();info(t("Adres karta kaydedildi. Eşleştirmeyi başlatmak için Enter tuşuna basın.","Address saved on the device. Press Enter to start pairing."));
+  });
+ };
+ $('cancelPair').onclick=()=>{if(!busy){resetPair();origin?.focus();info(t("Eşleştirme iptal edildi.","Pairing cancelled."))}};
+ form.onsubmit=e=>{
+  e.preventDefault();if(!target||busy)return;
+  if(!$('identity').hidden&&!$('verified').checked)return invalid('verified',t("Parmak izleri aynıysa kutuyu işaretleyin. Değilse iptal edin.","Check the box if the fingerprints match. Otherwise cancel."));
+  const code=$('pairCode').value;$('pairCode').value='';
+  if(!/^\d{4}$/.test(code))return invalid('pairCode',t("Dört rakam girin.","Enter four digits."));
+  const {provider}=target,name=providers[provider];
+  if(state[provider]?.hasToken&&!confirm(t("Kayıtlı ","Replace the saved ")+name+t(" bağlantısı değiştirilsin mi?"," connection?")))return;
+  task(async()=>{
+   try{await action('pair',{...target,code})}
+   catch(ex){
+    if(!form.isConnected)throw ex;
+    return invalid('pairCode',ex.message+t(" Kodu ve bağlantıyı kontrol edin veya eşleştirmeyi iptal edin."," Check the code and connection, or cancel pairing."));
+   }
+   await refresh();
+   const test=$('test'+provider);
+   if(!test)throw Error(t("Eşleşme doğrulanamadı. Cihaz bilgilerini yenileyin.","Pairing could not be verified. Refresh the device details."));
+   test.focus();info(name+t(" eşleşti. Etkin sağlayıcı "," paired. Active provider ")+providers[state.agent]+'.');
+  });
+ };
+ render();
+ return ()=>{resetPair();render()};
+}
+function ai(){
+ view.innerHTML=`<p>${t("Bu kartta kayıtlı anahtarlar tekrar gösterilmez. Yalnızca güvendiğiniz ağ ve cihazları kullanın.","Keys stored on this device are never displayed again. Use only trusted networks and devices.")}</p>
+ <section id="connect" class="card stack" aria-labelledby="connectTitle">
+ <h2 id="connectTitle">AccessiMind Connect</h2>
+ <p>${t("Sunucuda AccessiMind eklentisi kuruluysa OpenClaw veya Hermes’e “AccessiMind cihazımı eşleştir” deyin. Geçidi başlatın ve tek kullanımlık kodu alın. Eşleştirmeden sonra sesiniz etkin sağlayıcıya gönderilir.","If the AccessiMind skill is installed on your server, ask OpenClaw or Hermes to “Pair my AccessiMind device”. Start the gateway and get a single-use code. Once paired, your voice is sent to the active provider.")}</p>
+ <div id="profiles" class="stack"></div>
+ <button type="button" id="discover">${t("Ağdaki sunucuları bul","Find servers on the network")}</button>
+ <div id="servers" class="stack"></div>
+ <div id="savedServer" class="stack"></div>
+ <details><summary>${t("Uzak sunucu adresi kaydet","Save a remote server address")}</summary>
+ <form id="remoteForm" class="stack" novalidate autocomplete="off">
+ <label for="connectProvider">${t("Uzak sağlayıcı","Remote provider")}</label>
+ <select id="connectProvider"><option value="openclaw">OpenClaw</option><option value="hermes">Hermes</option></select>
+ <label for="connectUrl">${t("HTTPS adresi (örnek https://ses.example.org:8443)","HTTPS address (for example https://voice.example.org:8443)")}</label>
+ <input id="connectUrl" type="url" spellcheck="false" required>
+ <button>${t("Adresi karta kaydet","Save address on device")}</button></form></details>
+ <form id="pairForm" class="stack" hidden autocomplete="off" novalidate aria-labelledby="pairTitle">
+ <h3 id="pairTitle"></h3>
+ <div id="identity"><p id="compare">${t("Sunucunun gösterdiği 12 karakterli kimliği yalnızca karşılaştırın. Bu kimliği yazmayın. Fark varsa iptal edin. Parmak izi ","Compare the 12-character ID shown on the server. Do not type it. Cancel if it differs. Fingerprint ")}<strong id="fingerprint"></strong></p>
+ <label><input id="verified" type="checkbox" aria-describedby="pairTitle compare">${t("Parmak izleri aynı","The fingerprints match")}</label></div>
+ <label for="pairCode">${t("Asistandan aldığınız eşleştirme kodu (4 rakam)","Pairing code from the assistant (4 digits)")}</label>
+ <p id="pairHint">${t("Baştaki sıfırları da girin. Panel giriş kodu ve Bluetooth kodu burada kullanılmaz. Tek kullanımlık kod beş dakika geçerlidir. Üç yanlış denemeden sonra yeni kod isteyin.","Include leading zeros. The panel PIN and Bluetooth code are separate. The single-use code expires in five minutes. After three incorrect attempts, request a new code.")}</p>
+ <input type="password" id="pairCode" inputmode="numeric" aria-describedby="pairTitle pairHint" autocomplete="off" required>
+ <button class="primary">${t("Eşleştir","Pair")}</button><button type="button" id="cancelPair">${t("Eşleştirmeyi iptal et","Cancel pairing")}</button></form></section>
+ <form id="openai" class="card stack" autocomplete="off">
+ <h2>OpenAI</h2><p id="hasKey"></p>
+ <label for="key">${t("OpenAI API anahtarı","OpenAI API key")}</label>
+ <input type="password" id="key" autocomplete="new-password" aria-describedby="hasKey keyHelp" maxlength="256">
+ <p id="keyHelp">${t("Mevcut anahtarı korumak için boş bırakın. Yeni anahtar eski konuşma geçmişini siler. API kullanımı ücretli olabilir.","Leave blank to keep the current key. A new key clears previous conversation history. API usage may incur charges.")}</p>
+ <label id="forgetRow"><input type="checkbox" id="forget">${t("OpenAI anahtarını ve geçmişi kaldır","Remove OpenAI key and history")}</label>
+ <label for="persona">${t("Asistan talimatları (512 bayt)","Assistant instructions (512 bytes)")}</label><textarea id="persona" rows="3"></textarea>
+ <label for="memory">${t("Kalıcı notlar (1024 bayt)","Persistent notes (1024 bytes)")}</label><textarea id="memory" rows="4"></textarea>
+ <p>${t("OpenAI seçiliyken sesiniz, talimatlarınız ve notlarınız OpenAI’a gönderilir.","When OpenAI is selected, your voice, instructions and notes are sent to OpenAI.")}</p>
+ <details><summary>${t("Geçici geçmiş","Temporary history")}</summary><div id="history" class="stack"></div></details>
+ <label><input type="checkbox" id="clearHistory">${t("Geçici geçmişi temizle","Clear temporary history")}</label>
+ <button class="primary">${t("OpenAI ayarlarını kaydet","Save OpenAI settings")}</button></form>
+ <form id="agents" autocomplete="off" class="card stack">
+ <h2>${t("Sağlayıcı bağlantıları","Provider connections")}</h2>
+ <label for="agent">${t("Etkin sağlayıcı","Active provider")}</label>
+ <select id="agent"><option value="openai">OpenAI</option><option value="openclaw">OpenClaw</option><option value="hermes">Hermes</option></select>
+ <p>${t("OpenClaw ve Hermes için AccessiMind uyumlu HTTPS ses geçidinin adresini girin. Sesiniz seçili sunucuya aktarılır. Sunucu, port veya yol değişirse yeni anahtar gerekir.","For OpenClaw and Hermes, enter the address of an AccessiMind-compatible HTTPS voice gateway. Your voice is sent to the selected server. Changing the server, port or path requires a new key.")}</p>
+ <div id="gateways" class="stack"></div>
+ <p>${t("Bağlantıyı kaldırmak için başka bir sağlayıcı seçin ve kaldırılacak sunucunun adresini boşaltın.","To remove a connection, select another provider and clear the server address you want to remove.")}</p>
+ <button class="primary">${t("Sağlayıcıları kaydet","Save providers")}</button></form>`;
+ function renderAI(){
+  $('hasKey').textContent=state.hasKey?t("Anahtar kayıtlı.","Key saved."):t("Henüz anahtar yok.","No key yet.");
+  $('forgetRow').hidden=!state.hasKey;
+  $('persona').value=state.persona||'';$('memory').value=state.memory||'';
+  const entries=state.history||[];
+  $('history').replaceChildren();
+  if(!entries.length)$('history').append(node('p',t("Geçmiş boş.","History is empty.")));
+  for(const row of entries){
+   $('history').append(node('strong',row.q||''),node('p',row.a||''));
+   for(const link of row.sources||[]){
+    try{
+     const u=new URL(link.url);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)continue;
+     const a=node('a',link.title||u.hostname);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';$('history').append(node('br'),a);
+    }catch{}
+   }
+  }
+ }
+ function renderAgents(){
+  $('agent').value=state.agent||'openai';$('gateways').replaceChildren();
+  for(const id of ['openclaw','hermes']){
+   const s=state[id]||{},name=providers[id];
+   const box=node('section');box.className='stack';
+   box.append(node('h3',name),node('p',s.hasToken?t("Geçit anahtarı kayıtlı.","Gateway key saved."):t("Geçit anahtarı yok.","No gateway key.")));
+   for(const [f,label,value] of [['host',t("sunucusu (alan adı veya IP)","server (domain or IP)"),s.host||''],['port',t("portu","port"),s.port||443],['path',t("temel yolu","base path"),s.path||'/ami'],['token',t("geçit anahtarı","gateway key"),'']]){
+    const field=node('input'),l=node('label',name+' '+label);field.id=l.htmlFor=id+f;
+    field.spellcheck=false;field.autocapitalize='none';
+    if(f==='token'){field.type='password';field.autocomplete='new-password'}
+    if(f==='port'){field.type='number';field.min=1;field.max=65535}
+    field.value=value;box.append(l,field);
+   }
+   $('gateways').append(box);
+  }
+ }
+ renderAI();renderAgents();
+ const updateConnect=connectPanel(renderAgents);
+ $('openai').onsubmit=e=>{
+  e.preventDefault();
+  const d=base();
+  for(const [id,limit] of [['key',256],['persona',512],['memory',1024]]){
+   d[id]=$(id).value;if(bytes(d[id])>limit)return invalid(id,t("Bu alanda sınır ","The limit for this field is ")+limit+t(" bayt."," bytes."));
+  }
+  d.clearHistory=$('clearHistory').checked;d.forgetKey=$('forget').checked;
+  if(d.key&&d.forgetKey)return invalid('forget',t("Silmek veya yeni anahtar girmek arasında seçim yapın.","Choose either to remove the key or to enter a new one."));
+  if(d.key&&!/^sk-[a-z0-9_-]{7,253}$/i.test(d.key))return invalid('key',t("Anahtar sk- ile başlamalı ve 10–256 karakter olmalı.","The key must start with sk- and contain 10–256 characters."));
+  task(async()=>{
+   await request('/save',d);if(!state)return;
+   if(d.key||d.forgetKey)state.hasKey=!!d.key;
+   if(d.clearHistory||d.key||d.forgetKey)state.history=[];
+   state.persona=d.persona;state.memory=d.memory;
+   $('openai').reset();renderAI();info(t("OpenAI ayarları kaydedildi.","OpenAI settings saved."));
+  });
+ };
+ $('agents').onsubmit=e=>{
+  e.preventDefault();const d={agent:$('agent').value};
+  for(const id of ['openclaw','hermes']){
+   const host=$(id+'host').value.trim(),port=Number($(id+'port').value||443);
+   const path=$(id+'path').value.trim()||'/ami',token=$(id+'token').value,old=state[id]||{};
+   if(!host){
+    if(token||id===d.agent)return invalid(id+'host',providers[id]+t(" sunucusunu girin."," server is required."));
+    if(old.hasToken&&!confirm(t(providers[id]+' bağlantısını kaldırmak istiyor musunuz?','Remove the '+providers[id]+' connection?')))return;
+    d[id]={host:'',port:443,path:'/ami',token:''};continue;
+   }
+   if(bytes(host)>128||!/^[a-z0-9.-]+$/i.test(host))return invalid(id+'host',t("Sunucu adını protokol olmadan girin.","Enter the server name without the protocol."));
+   if(bytes(path)>128||!/^\/[^?#\s]*$/.test(path))return invalid(id+'path',t("Yol / ile başlamalı ve en fazla 128 bayt olmalı.","The path must begin with / and be no longer than 128 bytes."));
+   if(!token&&(!old.hasToken||old.host!==host||old.port!==port||old.path!==path))return invalid(id+'token',providers[id]+t(" bağlantısı için yeni anahtar girin."," requires a new connection key."));
+   if(bytes(token)>256||/\s/.test(token)||token.startsWith('sk-'))return invalid(id+'token',t("Ayrı bir geçit anahtarı girin.","Enter a separate gateway key."));
+   d[id]={host,port,path,token};
+  }
+  task(async()=>{
+   await request('/agents',d);if(!state)return;
+   for(const id of ['openclaw','hermes']){
+    const {host,port,path,token}=d[id];state[id]={host,port,path,hasToken:!!host,paired:!!host&&!token&&state[id]?.paired};
+   }
+   state.agent=d.agent;renderAgents();updateConnect();info(t("Etkin sağlayıcı ","Active provider ")+providers[d.agent]+t(". Bağlantılar kaydedildi.",". Connections saved."));
+  });
+ };
+}
+function inputPage(){
+ view.innerHTML=`<form id="languageForm" class="card stack">
+ <h2>${t('Dil ve klavye düzeni','Language and layout')}</h2>
+ <label for="deviceLang">${t('Cihaz ve panel dili','Device and panel language')}</label>
+ <select id="deviceLang" aria-describedby="layoutHint"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option></select>
+ <p id="layoutHint" role="status"></p>
+ <label><input type="checkbox" id="turkishShift" aria-describedby="shiftHelp">${t('Türkçe Q için Shift kısayolları','Turkish Q Shift shortcuts')}</label>
+ <p id="shiftHelp">${t('Bu seçenek yalnızca Türkçe dilinde kullanılabilir. Kapalıyken Shift normal büyük harf işlevini korur.','Available in Turkish only. When off, Shift uses standard capitalization.')}</p>
+ <button class="primary">${t('Dil ve girişi kaydet','Save language and input')}</button></form>
+ <section class="card stack"><h2>${t('Türkçe Q ile yazma','Typing with Turkish Q')}</h2>
+ <p>${t('I tuşu tek başına ı yazar. Shift ile aşağıdaki harfleri yazabilirsiniz.','The I key alone types ı. Hold Shift to type the following letters.')}</p>
+ <dl id="shiftList"></dl>
+ <p>${t('Büyük harfler için Fn ile aynı tuşları kullanın.','Hold Fn with the same keys for uppercase letters.')}</p>
+ <dl id="upperList"></dl>
+ <p>${t('Klavye modunda her tuşa bir kez basın. Klavyeden çıkmak için üç saniye içinde Ctrl tuşuna tek başına üç kez basıp bırakın veya üst düğmeyi iki saniye basılı tutun.','Press each key once in keyboard mode. To exit keyboard mode, press and release Ctrl alone three times within three seconds, or hold the top button for two seconds.')}</p>
+ <button id="ble">${t('Klavye moduna geç','Switch to keyboard mode')}</button></section>`;
+ const code=$('deviceLang'),shift=$('turkishShift');
+ code.value=language;
+ shift.checked=state.turkishShift??true;
+ const update=()=>{
+  shift.disabled=code.value!=='tr';
+  $('layoutHint').textContent=shift.disabled?t('Bağlı cihazda fiziksel klavye düzeni olarak İngilizce ABD seçin.','Set the physical keyboard layout on the connected device to English (US).'):t('Bağlı cihazda fiziksel klavye düzeni olarak Türkçe Q seçin.','Set the physical keyboard layout on the connected device to Turkish Q.');
+  $('ble').disabled=language!==code.value||shift.checked!==(state.turkishShift??true);
+ };
+ code.onchange=shift.onchange=update;update();
+ const keys=['I','U','O','G','S','C'];
+ stats('shiftList',keys.map((key,i)=>['Shift + '+key,'iüöğşç'[i]]));
+ stats('upperList',[['Fn + I, U, O, G, S, C','I, U, O, G, S, C'],['Fn + Shift + I, U, O, G, S, C','İ, Ü, Ö, Ğ, Ş, Ç']]);
+ $('upperList').lang='tr';
+ $('languageForm').onsubmit=e=>{
+  e.preventDefault();
+  const prefs={language:code.value,turkishShift:shift.checked};
+  task(async()=>{
+   const result=await action('input',prefs);
+   if(!state)return;
+   if(result?.language!==prefs.language||result.turkishShift!==prefs.turkishShift)throw Error(t('Dil ve giriş ayarları doğrulanamadı.','Language and input settings could not be verified.'));
+   Object.assign(state,prefs);setLanguage(prefs.language);go(7,false);$('deviceLang').focus();
+   info(t('Dil ve giriş ayarları kaydedildi.','Language and input settings saved.'));
+  });
+ };
+ $('ble').onclick=startKeyboard;
+}
+function startKeyboard(){
+ task(async()=>{
+  if(!confirm(t("Bluetooth klavye moduna geçilsin mi? Panel bağlantısı kesilebilir.","Switch to Bluetooth keyboard mode? The panel may disconnect.")))return;
+  await action('ble');lock();info(t("Klavye moduna geçiş istendi.","Keyboard mode requested."));
+ });
+}
+function settings(){
+ view.innerHTML=` <form id="prefs" class="card stack">
+ <h2>${t("Ses ve erişilebilirlik","Audio and accessibility")}</h2>
+ <label for="volume">${t("Kartın ses düzeyi (yüzde)","Device volume (percent)")}</label><input id="volume" type="number" min="5" max="100" required>
+ <label><input id="speaking" type="checkbox">${t("Kartta sesli yönlendirme","Voice guidance on the device")}</label>
+ <label><input id="doublePress" type="checkbox" checked aria-describedby="doublePressHint">${t("Fiziksel tuşlarda çift basma","Double press for physical keys")}</label>
+ <p id="doublePressHint">${t("Varsayılan olarak açıktır. Sesli yönlendirme açıksa ilk basışta tuşun işlevini duyarsınız. İşlemi yapmak için üç saniye içinde aynı tuşa tekrar basın. Bu seçeneği kapatırsanız tek basış yeterlidir. Bluetooth klavye modunda yazarken her tuşa bir kez basın.","Enabled by default. With voice guidance on, the first press announces the function. Press the same key again within three seconds to activate it. Turn this option off for single presses. In Bluetooth keyboard mode, press each key once to type.")}</p>
+ <label><input id="verbose" type="checkbox">${t("Ayrıntılı anonslar","Detailed announcements")}</label>
+ <label><input id="contrast" type="checkbox">${t("Yüksek kontrast","High contrast")}</label>
+ <p>${t("Tarayıcıdaki sesli yönlendirmeyi üstteki Sesli menü düğmesiyle açabilirsiniz. Ekran okuyucuyla kullanırken kapalı tutabilirsiniz.","Use the Voice guidance button at the top to enable browser speech. You can leave it off when using a screen reader.")}</p>
+ <button class="primary">${t("Tercihleri kaydet","Save preferences")}</button></form>
+ <form id="wifiForm" class="card stack" autocomplete="off">
+ <h2>${t("Wi-Fi bağlantısı","Wi-Fi connection")}</h2>
+ <label for="ssid">${t("2,4 GHz ağ adı","2.4 GHz network name")}</label><input id="ssid" required autocapitalize="none" spellcheck="false">
+ <label for="pass">${t("Wi-Fi parolası","Wi-Fi password")}</label><input id="pass" type="password" autocomplete="new-password" maxlength="63" aria-describedby="keep">
+ <p id="keep">${t("Aynı ağda mevcut parolayı korumak için boş bırakın. Ağ değişirse panel bağlantısı kesilebilir.","Leave blank to keep the existing password for the same network. Changing networks may disconnect the panel.")}</p>
+ <button class="primary">${t("Ağı kaydet","Save network")}</button></form>
+ <section class="card stack">
+ <h2>${t("Bluetooth klavye","Bluetooth keyboard")}</h2><p>${t("Windows, Android, iOS veya Linux cihazınızda Bluetooth ayarlarını açın. Klavye moduna geçince panel geçici olarak kapanabilir. Klavyeden çıkmak için üç saniye içinde Ctrl tuşuna tek başına üç kez basıp bırakın veya üst düğmeyi iki saniye basılı tutun.","Open Bluetooth settings on Windows, Android, iOS or Linux. The panel may close temporarily when keyboard mode starts. To exit keyboard mode, press and release Ctrl alone three times within three seconds, or hold the top button for two seconds.")}</p>
+ <button id="ble">${t("Klavye moduna geç","Switch to keyboard mode")}</button></section>
+ <form id="routerForm" class="card stack" autocomplete="off">
+ <h2>${t("Ağ paylaşımı","Network sharing")}</h2>
+ <p id="routerState"></p>
+ <p>${t("AccessiMind-Router ağı üzerinden paylaşım için kartın Wi-Fi bağlantısı olmalı. Mod değişirken bağlantı kesilebilir.","To share the connection through AccessiMind-Router, the device must be connected to Wi-Fi. You may lose the connection briefly while switching modes.")}</p>
+ <label for="apPass">${t("Paylaşım parolası (12–63 ASCII karakter)","Sharing password (12–63 ASCII characters)")}</label><input id="apPass" type="password" autocomplete="new-password" maxlength="63" required>
+ <div class="row"><button class="primary">${t("Paylaşımı başlat","Start sharing")}</button><button type="button" id="stopRouter">${t("Paylaşımı durdur","Stop sharing")}</button></div></form>`;
+ setupButton();
+ $('volume').value=state.percent??state.volume??50;
+ for(const k of ['speaking','verbose','contrast','doublePress'])$(k).checked=state[k]??(k==='speaking'||k==='doublePress');
+ $('prefs').onsubmit=e=>{
+  e.preventDefault();
+  const d={volume:Number($('volume').value),speaking:$('speaking').checked,contrast:$('contrast').checked,verbose:$('verbose').checked,doublePress:$('doublePress').checked};
+  task(async()=>{await action('settings',d);if(!state)return;Object.assign(state,d,{percent:d.volume});document.documentElement.classList.toggle('contrast',d.contrast);info(t("Erişilebilirlik ve ses ayarları kaydedildi.","Accessibility and audio settings saved."))});
+ };
+ $('ssid').value=state.ssid||'';
+ $('wifiForm').onsubmit=e=>{
+  e.preventDefault();const d=base();d.ssid=$('ssid').value;d.password=$('pass').value;
+  if(!d.ssid.trim()||bytes(d.ssid)>32)return invalid('ssid',t("1–32 baytlık bir ağ adı girin.","Enter a network name of 1–32 bytes."));
+  if((d.password||d.ssid!==state.ssid)&&(bytes(d.password)<8||bytes(d.password)>63))return invalid('pass',t("Wi-Fi parolası 8–63 bayt olmalı.","Wi-Fi passwords must be 8–63 bytes."));
+  task(async()=>{await request('/save',d);if(!state)return;state.ssid=d.ssid;$('pass').value='';info(t("Ağ ayarları kaydedildi. Kartta 9 tuşuyla panel adresini dinleyin.","Network settings saved. Press 9 on the device to hear the panel address."))});
+ };
+ $('ble').onclick=startKeyboard;
+ function routerStatus(){$('routerState').textContent=t("Paylaşım ","Sharing is ")+(state.router?t("açık.","on."):t("kapalı.","off."))}
+ routerStatus();
+ function router(enabled){
+  const password=enabled?$('apPass').value:'';
+  if(enabled&&!/^[ -~]{12,63}$/.test(password))return invalid('apPass',t("Paylaşım parolası 12–63 ASCII karakter olmalı.","Sharing passwords must contain 12–63 ASCII characters."));
+  task(async()=>{await action('router',{enabled,password});if(!state)return;state.router=enabled;$('apPass').value='';routerStatus();info(t("Paylaşım ayarı güncellendi.","Sharing settings updated."))});
+ }
+ $('routerForm').onsubmit=e=>{e.preventDefault();router(true)};
+ $('stopRouter').onclick=()=>router(false);
+}
+function guide(){
+ view.innerHTML=`<section class="card stack"><h2>${t('Dil','Language')}</h2><p>${t('İlk kurulumda Türkçe için 1, İngilizce için 2 seçin. Daha sonra kartta veya panelde 8 Dil ve giriş bölümünü açın. Kartta 1 Türkçe, 2 İngilizce, 3 Türkçe Q için Shift kısayolları, 4 Bluetooth klavyedir. Kurulum sihirbazını 5 Ayarlar, 4 Erişilebilirlik, 5 Kurulum sihirbazı yolundan açabilirsiniz. Giriş ekranında seçilen dil yalnızca giriş ekranını etkiler.','At first setup, choose 1 for Turkish or 2 for English. Later, open 8 Language and input on the device or panel. On the device select 1 Turkish, 2 English, 3 Turkish Q Shift shortcuts or 4 Bluetooth keyboard. To repeat setup, choose 5 Settings, 4 Accessibility, 5 Setup wizard. The sign-in language applies only to the sign-in screen.')}</p></section>
+ <section class="card stack"><h2>${t("Numaralarla gezinme","Number shortcuts")}</h2><p>${t("1 ile 8 arasında bir tuşla bölümü seçin. Enter ile açın. Önceki sayfaya dönmek için panelde Geri Sil, kartta Del tuşunu kullanın. Yazı alanlarında ve seçeneklerde sayı kısayolları devre dışıdır.","Press a number from 1 to 8 to select a section, then Enter to open it. To go back, press Backspace in the panel or Del on the device. Number shortcuts are inactive in text fields and selectors.")}</p><p>${t("Sesli menü düğmesi tarayıcının seçili dildeki konuşma desteğini kullanır. Sayı kısayollarını menüdeki kutudan kapatabilirsiniz.","Voice guidance uses the speech support of your browser in the selected language. You can disable number shortcuts in the menu.")}</p></section>
+ <section class="card stack"><h2>${t("Fiziksel tuşlarda çift basma","Double press for physical keys")}</h2><p>${t("Kartta çift basma varsayılan olarak açıktır. İlk basışta menü öğesini seçersiniz. Aynı sayıya üç saniye içinde tekrar basarak öğeyi açarsınız. Enter, Del, ses tuşları ve üst düğme de çift basmayla çalışır.","Double press is enabled by default. The first press selects a menu item. Press the same number again within three seconds to open it. Enter, Del, volume keys and the top button also use double press.")}</p>
+ <p>${t("Ayarı değiştirmek için kartta 5 Ayarlar, 4 Erişilebilirlik, 1 Çift basma sırasını izleyin. Çift basma açıkken her sayıya iki kez basın. Kapalıyken sayıyla seçin ve Enter ile açın. Panelde Ayarlar bölümündeki Ses ve erişilebilirlik başlığından da bu tercihi değiştirebilirsiniz.","On the device, choose 5 Settings, 4 Accessibility, then 1 Double press. When enabled, press each number twice. When disabled, select with a number and press Enter. You can also change this preference under Settings, Audio and accessibility.")}</p></section>
+ <section class="card stack"><h2>${t("Karttan bağlanma","Connecting the device")}</h2><p>${t("Kartta 9 tuşuyla IP adresini dinleyip HTTPS üzerinden açın. Bağlı olduğunuz ağdaki AccessiMind Connect sunucularını otomatik bulmak için Boşluk tuşuna çift basma açıkken iki kez, kapalıyken bir kez basın. Aynı aramayı 5 Ayarlar altında 1 ile başlatabilirsiniz. Kart çevrim dışıysa USB üzerinden AccessiMind.exe ile ağ bilgilerini girin veya 5 Ayarlar altında 8 Bluetooth ağ kurulumu seçeneğini açın. Kayıtlı ağı USB ile değiştirmek için panel kodu gerekir. 0 veya P tuşuyla panel kodunu dinleyin. Kodu paylaşmayın.","Press 9 on the device to hear the IP address, then open it over HTTPS. To find AccessiMind Connect servers on your network, press Space twice with double press enabled, or once if disabled. You can also use option 1 under 5 Settings. If offline, use AccessiMind.exe over USB or choose 8 Bluetooth network setup under 5 Settings. To change a saved network over USB, enter the panel PIN. Press 0 or P to hear the PIN. Keep it private.")}</p>
+ <p>${t("Bluetooth klavye için kartta 8 Dil ve giriş, ardından 4 Bluetooth klavye seçeneğini açın. Yazarken her tuşa bir kez basın. Klavyeden çıkmak için üç saniye içinde Ctrl tuşuna tek başına üç kez basıp bırakın veya üst düğmeyi iki saniye basılı tutun.","For Bluetooth keyboard mode, select 8 Language and input, then 4 Bluetooth keyboard. Press each key once when typing. To exit keyboard mode, press and release Ctrl alone three times within three seconds, or hold the top button for two seconds.")}</p></section>
+ <section class="card stack"><h2>${t("Dosyalar ve uygulamalar","Files and applications")}</h2><p>${t("2 ile Dosyalar bölümünü açın. Depolamayı seçip metin okuyabilir, kayıtlı dosyalarınızı indirebilir veya tarayıcının desteklediği sesi, videoyu ve görüntüyü ön izleyebilirsiniz. Ofis belgelerini indirdikten sonra uyumlu bir uygulamada açın.","Select 2 Files and choose storage to read text, download saved files or preview images, video and audio supported by your browser. Download office documents and open them in a compatible application.")}</p>
+ <p>${t("3 ile Uygulamalar bölümünde kumanda tuşları tanımlayabilir veya FTPS sunucunuza bağlanabilirsiniz. Güvenmediğiniz Lua dosyalarını çalıştırmayın.","Select 3 Applications to set up remote buttons or connect to your FTPS server. Only run Lua files you trust.")}</p></section>
+ <section class="card stack"><h2>${t("Yapay zekâ bağlantısı","AI connection")}</h2><p>${t("4 ile Yapay zekâ bölümüne gidin. Panelde AccessiMind Connect ile geçidinizi seçip asistandan aldığınız dört rakamlı kodla eşleştirin. Kartta Yapay zekâ menüsünde 6 ile yerel sunucuları arayın, 7 ile kayıtlı uzak sunucuyu açın, 8 ile etkin bağlantıyı sınayın.","Select 4 AI, choose a gateway in AccessiMind Connect and enter the four-digit code from your assistant. In the device AI menu, select 6 to find local servers, 7 to connect to a saved remote server or 8 to test the active connection.")}</p><p>${t("OpenAI kullanıyorsanız anahtarınızı OpenAI bölümünde kaydedin. OpenClaw veya Hermes’i elle ayarlamak isterseniz Sağlayıcı bağlantıları bölümünde sunucu, port, geçit yolu ve cihaza özel anahtarı girin. Etkin sağlayıcıyı seçip Sağlayıcıları kaydet düğmesine basın.","Save your OpenAI key under OpenAI. To configure OpenClaw or Hermes manually, enter the server, port, gateway path and device key under Provider connections. Select the active provider and choose Save providers.")}</p></section>`;
+}
+function about(){
+ view.innerHTML=`<article class="card stack"><h2>AccessiMind OS</h2><p>${t("Cardputer-ADV için sesli cihaz yönetimi","Voice-guided device management for Cardputer-ADV")}</p><dl id="about"></dl>
+ <p>${t("Bu panel doğrudan karttan açılır. Kullanmayı bitirdiğinizde Kilitle düğmesiyle sayfadaki bilgileri temizleyin. Kartın kodu süresi bitene kadar geçerli kalabilir.","The device serves this panel directly. Use Lock to clear the page when finished. The device PIN may remain valid until it expires.")}</p>
+ <p>${t("Wi-Fi parolaları ve erişim anahtarları kartta saklanır. Cihazınızı fiziksel olarak koruyun. Yönetim panelini internete açmayın.","Wi-Fi passwords and access keys are stored on the device. Keep it physically secure. Do not expose the management panel to the internet.")}</p></article>`;
+ stats('about',[[t("Sürüm","Version"),state.version],[t("Donanım","Hardware"),state.chip],[t("Bağlantı","Connection"),'HTTPS']]);
+}
+</script></body></html>

@@ -109,9 +109,9 @@ Karttan **6 → 1** ile gezinme, **6 → 2** ile panel, **6 → 3** ile sesli as
 ### Bluetooth klavye kullanma
 
 1. Windows, Android, iOS veya Linux cihazında Bluetooth ayarlarını açın. Kartta **8 → 4** veya **5 → 3** seçin. Bu aşamada H ana menüye, Sil önceki menüye döner. Enter ile onaylarsanız kart klavye modunda yeniden başlar.
-2. **AccessiMind Keys** aygıtını seçin. Eşleştirme kodunu tekrar duymak için üst düğmeyi kullanın. Bağlı cihazın fiziksel klavye düzenini Türkçe için **Türkçe Q**, İngilizce için **İngilizce (ABD)** yapın.
+2. **AccessiMind Keys** aygıtını seçin. Kart açılışta hazır olduğunu bildirir. Telefon altı rakam gösteriyorsa kartın okuduğu rakamlarla karşılaştırın. Yalnızca hepsi aynıysa kartta **Enter** ile onaylayın ve telefonda **Eşleştir** seçeneğine dokunun. Farklıysa kartta **Sil** ile reddedin ve telefonda iptal edin. Çift basma etkinse Enter ve Sil tuşlarına iki kez basın. Telefon kod giriş alanı açarsa o denemeye ait altı rakamı telefona girin. Önceki kodu kullanmayın. İstek sürüyorsa kart kodu on iki saniye sonra bir kez tekrarlar. Bağlantı kurulana kadar durumu veya geçerli kodu yeniden dinlemek için **1** tuşuna ya da üst düğmeye çift basın. Çift basma kapalıysa bir kez basın. Bağlandıktan sonra **1** normal yazı tuşudur. Kart eşleştirme hatasını ve bağlantı kesilmesini ayrı ayrı bildirir. Bağlı cihazın fiziksel klavye düzenini Türkçe için **Türkçe Q**, İngilizce için **İngilizce (ABD)** yapın.
 3. Boş bir metin alanında her tuşa bir kez basın. H harf yazar. Bu modda yönetim paneli kullanılamaz.
-4. Çıkmak için üst düğmeyi iki saniye basılı tutun. Kart normal modda yeniden başlar.
+4. Klavyeden çıkmak için üç saniye içinde Ctrl tuşuna tek başına üç kez basıp bırakın veya üst düğmeyi iki saniye basılı tutun. Kart normal modda yeniden başlar.
 
 ### Türkçe Q harfleri
 

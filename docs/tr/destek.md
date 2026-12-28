@@ -6,10 +6,16 @@
 
 ## Kart açılıyor ama tuşlar çalışmıyor
 
-1. Harfler bilgisayara yazılıyorsa Bluetooth klavye modundasınız. Üst düğmeyi iki saniye tutup bırakın. Kart normal modda yeniden başlar.
+1. Harfler bilgisayara yazılıyorsa Bluetooth klavye modundasınız. Klavyeden çıkmak için üç saniye içinde Ctrl tuşuna tek başına üç kez basıp bırakın veya üst düğmeyi iki saniye basılı tutun. Kart normal modda yeniden başlar.
 2. Menüde H tuşuna basıp bırakın. “Ana menü” duyarsanız üç saniye içinde H'ye yeniden basın. “Ana menüye dönülüyor” duyduğunuzda durun. Tek basma açıksa kısa önizleme yoktur.
 3. **1 → 1** ile pil düzeyini dinleyin. Bir tuşun adını duymak ile işlemi başlatmak farklı adımlardır. Çift basmayı **5 → 4 → 1** ile değiştirebilirsiniz.
 4. Anons yoksa + ile sesi artırın. Gerekirse panelin Ayarlar bölümünden sesli yönlendirmeyi açın. **5 → 4 → 2** mevcut ayarı tersine çevirir.
+
+## Android klavyeyi bağlı gösteriyor ama harfler yazılmıyor
+
+1. Android Bluetooth ayarlarında **AccessiMind Keys** yanındaki cihaz ayarlarını açın. **Metin girişi** seçeneği varsa etkinleştirin.
+2. Boş bir nota dokunun. Kartta A tuşuna bir kez basıp bırakın. Çift basma, normal yazı tuşları için geçerli değildir.
+3. Sorun sürerse yalnızca **AccessiMind Keys** eşleşmesini kaldırın ve [klavyeyi yeniden eşleştirin](kullanim.md). Kartla telefondaki altı rakamı karşılaştırın. Farklıysa onaylamayın.
 
 ## Windows kartı bulamıyor
 
