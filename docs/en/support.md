@@ -32,7 +32,9 @@ If the firmware version appears, USB is working. Run `AccessiMind.exe` to config
 
 ## The panel does not open or rejects the code
 
-1. Use **9** for the current address. The browser and card should be on the same local network. Guest networks may isolate devices.
+**Updated firmware only.** With the v0.6.0-dev download, press **9** and use the HTTPS address announced by the card.
+
+1. If <https://accessimind/> is not found, try <https://accessimind.local/>. If both names fail, press **9** for the current IP address. The browser and card should be on the same local network. Guest networks may isolate devices.
 2. Open the HTTPS address. Compare the fingerprint over USB. If it differs, stop before entering anything. See [panel access](setup.md#panel).
 3. For “Header fields are too long”, try the same address in a private window. Clear old site data for this address only.
 4. Use **0** to hear the current panel code. Keep any leading zeros. After five failed attempts wait a minute. Connect uses a separate pairing code.

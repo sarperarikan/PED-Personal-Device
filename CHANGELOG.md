@@ -4,6 +4,9 @@
 
 ## Unreleased · Henüz yayımlanmadı
 
+- **English** — Open the panel at <https://accessimind/> or <https://accessimind.local/> on the same network. If neither name resolves, press **9** for the IP address. Verify the new certificate fingerprint over USB. The v0.6.0-dev download still uses the IP address.
+- **Türkçe** — Aynı ağda paneli <https://accessimind/> veya <https://accessimind.local/> adresinden açın. İki ad da bulunamazsa **9** ile IP adresini dinleyin. Yeni sertifikanın parmak izini USB üzerinden doğrulayın. v0.6.0-dev indirmesinde IP adresini kullanın.
+
 - **English** — Fixed a Bluetooth keyboard startup crash. The card speaks pairing instructions, supports numeric comparison and restores keyboard notifications for bonded devices. If Android connects without typing, check **Text input** under **AccessiMind Keys**. Press and release Ctrl alone three times within three seconds to return to the main menu.
 - **Türkçe** — Bluetooth klavye açılışındaki çökme giderildi. Kart eşleştirme adımlarını seslendiriyor, sayısal karşılaştırmayı destekliyor ve kayıtlı cihazlar için klavye bildirimlerini geri yüklüyor. Android bağlandığı hâlde yazamıyorsanız **AccessiMind Keys** altında **Metin girişi** seçeneğini kontrol edin. Ana menüye dönmek için üç saniyede Ctrl tuşuna tek başına üç kez basıp bırakın.
 

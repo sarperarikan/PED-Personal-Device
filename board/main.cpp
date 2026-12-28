@@ -527,6 +527,7 @@ void setup(){
  bool pair=sw&&pairing::boot==pairing::magic,hid=sw&&keyboardBoot==keyboardMagic;
  pairing::boot=keyboardBoot=0;
  WiFi.persistent(false);
+ WiFi.setHostname(panelName::host);
  if(hid)keyboardMode();
  if(pair){pairing::run();ESP.restart();}
  esp_bt_controller_mem_release(ESP_BT_MODE_BTDM);

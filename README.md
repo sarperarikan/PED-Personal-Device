@@ -11,6 +11,8 @@ Check the battery, read a note, send a saved infrared command or use the card as
 
 Built for **M5Stack Cardputer-ADV, ESP32-S3, 8 MB** only. Check the model label before installing. Other ESP32-S3 boards may share the USB identifier. PED is the project name. The firmware and Windows utility identify themselves as **AccessiMind**. This repository distributes the general package and its documentation.
 
+**Unreleased panel update** · Open the panel at <https://accessimind/> or <https://accessimind.local/> on the same network. If neither name resolves, press **9** for the IP address. Verify the new certificate fingerprint over USB. The v0.6.0-dev download still uses the IP address.
+
 **Unreleased keyboard update** · [Pairing and typing](docs/en/user-guide.md) now cover spoken confirmation and the Ctrl shortcut. The v0.6.0-dev download predates these changes.
 
 **Unreleased web search fix** · [W with OpenClaw or Hermes](docs/en/ai.md) requires updated firmware, Connect and a compatible gateway. The linked v0.6.0-dev download predates this change.
