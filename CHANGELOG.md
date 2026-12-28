@@ -2,16 +2,16 @@
 
 [Release / Sürüm](https://github.com/sarperarikan/PED-Personal-Device/releases/tag/v0.6.0-dev) · [English](README.md) · [Türkçe](README.tr.md)
 
-## Unreleased · Henüz yayımlanmadı
+## Updated general package · Güncellenmiş Genel paket (3aa1c94)
 
-- **English** — Open the panel at <https://accessimind/> or <https://accessimind.local/> on the same network. If neither name resolves, press **9** for the IP address. Verify the new certificate fingerprint over USB. The v0.6.0-dev download still uses the IP address.
-- **Türkçe** — Aynı ağda paneli <https://accessimind/> veya <https://accessimind.local/> adresinden açın. İki ad da bulunamazsa **9** ile IP adresini dinleyin. Yeni sertifikanın parmak izini USB üzerinden doğrulayın. v0.6.0-dev indirmesinde IP adresini kullanın.
+- **English** — Open the panel at <https://accessimind/> or <https://accessimind.local/> on the same network. If neither name resolves, press **9** for the IP address. Verify the new certificate fingerprint over USB.
+- **Türkçe** — Aynı ağda paneli <https://accessimind/> veya <https://accessimind.local/> adresinden açın. İki ad da bulunamazsa **9** ile IP adresini dinleyin. Yeni sertifikanın parmak izini USB üzerinden doğrulayın.
 
 - **English** — Fixed a Bluetooth keyboard startup crash. The card speaks pairing instructions, supports numeric comparison and restores keyboard notifications for bonded devices. If Android connects without typing, check **Text input** under **AccessiMind Keys**. Press and release Ctrl alone three times within three seconds to return to the main menu.
 - **Türkçe** — Bluetooth klavye açılışındaki çökme giderildi. Kart eşleştirme adımlarını seslendiriyor, sayısal karşılaştırmayı destekliyor ve kayıtlı cihazlar için klavye bildirimlerini geri yüklüyor. Android bağlandığı hâlde yazamıyorsanız **AccessiMind Keys** altında **Metin girişi** seçeneğini kontrol edin. Ana menüye dönmek için üç saniyede Ctrl tuşuna tek başına üç kez basıp bırakın.
 
-- **English** — W and 4 → 5 now capture and send speech for remote web searches. Connect distinguishes unsupported gateways from answers without sources. See [gateway integration](connect/VOICE.md). The board files here cover selected changes and require the full firmware project to build. The v0.6.0-dev download is unchanged.
-- **Türkçe** — W ve 4 → 5 artık uzak web araması için sesi kaydedip gönderiyor. Connect, aramayı desteklemeyen geçitleri kaynaksız yanıtlardan ayırıyor. [Geçit entegrasyonunu](connect/VOICE.md) inceleyin. Buradaki kart dosyaları belirli değişiklikleri kapsıyor. Derleme için tam kart yazılımı projesi gerekiyor. v0.6.0-dev indirmesi değişmedi.
+- **English** — W and 4 → 5 now capture and send speech for remote web searches. Connect distinguishes unsupported gateways from answers without sources. See [gateway integration](https://github.com/sarperarikan/PED-Personal-Device/blob/3aa1c94/connect/VOICE.md). The board files here cover selected changes and require the full firmware project to build.
+- **Türkçe** — W ve 4 → 5 artık uzak web araması için sesi kaydedip gönderiyor. Connect, aramayı desteklemeyen geçitleri kaynaksız yanıtlardan ayırıyor. [Geçit entegrasyonunu](https://github.com/sarperarikan/PED-Personal-Device/blob/3aa1c94/connect/VOICE.md) inceleyin. Buradaki kart dosyaları belirli değişiklikleri kapsıyor. Derleme için tam kart yazılımı projesi gerekiyor.
 
 ## English · First general preview
 

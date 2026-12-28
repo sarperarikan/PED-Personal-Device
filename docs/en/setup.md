@@ -102,8 +102,6 @@ For client developers, the BLE service is `1cfe2000-6821-4baf-9ea8-4a176addec01`
 <a id="panel"></a>
 ## 6. HTTPS management panel and PIN
 
-**Updated firmware only.** With the v0.6.0-dev download, press **9** and use the HTTPS address announced by the card.
-
 1. Connect your phone or computer to the same local network as the card. USB alone does not provide network access. Try <https://accessimind/> if your router resolves DHCP hostnames or Windows can resolve the name via NetBIOS. If the name is unavailable, try <https://accessimind.local/> using mDNS. If neither name resolves, press **9** to hear the IP address and type it after `https://`, or use the full address shown by the Windows USB tool.
 2. In the Windows console, **Enter** opens the browser. Type **N** at the English prompt or **H** at the Turkish prompt to exit. To enter the address manually, use **Ctrl+L** to focus the browser address bar.
 3. You may see a warning about the local certificate. Find the **SHA-256** fingerprint in the browser’s certificate details. Compare all 64 characters with the value obtained over USB. Ignore case, spaces and separators. If you cannot verify it or the values differ, do not sign in. Read the address and fingerprint again using the USB tool.

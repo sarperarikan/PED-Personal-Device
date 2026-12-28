@@ -22,8 +22,6 @@ Bu kılavuz kart açıldıktan sonraki kullanımı anlatır. İlk kez kullanıyo
 
 **1 → 1** pil düzeyini, **1 → 2** kablosuz ağın açık veya kapalı olduğunu, **1 → 3** etkin asistanı, **1 → 4** sürüm ve bellek bilgisini, **1 → 5** panel adresini okur.
 
-**Güncel kart yazılımı gerekir.** v0.6.0-dev indirmesini kullanıyorsanız **9** ile kartın seslendirdiği HTTPS adresini açın.
-
 1. Kartla aynı yerel ağda <https://accessimind/> adresini açın. Ad bulunamazsa <https://accessimind.local/> adresini deneyin. İki ad da bulunamazsa **9** ile IP adresini dinleyip `https://` ifadesinin sonuna yazın. Panel kapalıysa önce Wi-Fi bağlantısını denetleyin.
 2. [Kurulum kılavuzundaki](kurulum.md#panel) adımları izleyerek sertifika parmak izini USB üzerinden doğrulayın. Eşleşmezse giriş yapmayın.
 3. Kartta **0** veya **P** ile dört rakamlı yönetim kodunu dinleyin. Baştaki sıfırlar dahil tüm rakamları girin. Başkaları duyabiliyorsa kodu seslendirmeyin.

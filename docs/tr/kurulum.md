@@ -102,8 +102,6 @@ Yüklemeden sonra bu adım kendiliğinden başlar. Daha sonra yeniden açmak iç
 <a id="panel"></a>
 ## 6. HTTPS yönetim paneli ve giriş kodu
 
-**Güncel kart yazılımı gerekir.** v0.6.0-dev indirmesini kullanıyorsanız **9** ile kartın seslendirdiği HTTPS adresini açın.
-
 1. Telefonu veya bilgisayarı kartla aynı yerel ağa bağlayın. USB kablosu tek başına ağ bağlantısı sağlamaz. <https://accessimind/> adresini açın. Bu kısa ad, modeminiz DHCP ile bildirilen adları çözüyorsa veya Windows adı NetBIOS ile bulabiliyorsa çalışır. Ad bulunamazsa mDNS üzerinden <https://accessimind.local/> adresini deneyin. İki ad da bulunamazsa **9** ile IP adresini dinleyip `https://` ifadesinin sonuna yazın veya Windows USB aracındaki tam adresi kullanın.
 2. Windows konsolunda **Enter** tarayıcıyı açar. Türkçe istemde **H**, İngilizce istemde **N** ile çıkabilirsiniz. Adresi elle giriyorsanız tarayıcının adres çubuğuna **Ctrl+L** ile ulaşabilirsiniz.
 3. Yerel sertifika için bir uyarı çıkabilir. Tarayıcıdaki sertifika ayrıntılarında **SHA-256** parmak izini bulun. USB aracındaki 64 karakterle tamamını karşılaştırın. Harf büyüklüğünü, boşlukları ve ayırıcıları yok sayabilirsiniz. Doğrulayamıyorsanız veya eşleşmiyorsa giriş yapmayın. Adresi ve özeti USB aracından yeniden alın.

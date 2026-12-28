@@ -32,8 +32,6 @@ Yazılım sürümü görünüyorsa USB çalışıyor. Wi-Fi ayarı için `Access
 
 ## Paneli açamıyorum veya kod reddediliyor
 
-**Güncel kart yazılımı gerekir.** v0.6.0-dev indirmesini kullanıyorsanız **9** ile kartın seslendirdiği HTTPS adresini açın.
-
 1. <https://accessimind/> bulunamazsa <https://accessimind.local/> adresini deneyin. İki ad da bulunamazsa **9** ile güncel IP adresini dinleyin. Kartın ve tarayıcının aynı yerel ağda olduğundan emin olun. Misafir ağı cihazları birbirinden ayırabilir.
 2. Kartın adresini HTTPS ile açın. Parmak izini USB üzerinden karşılaştırın. Farklıysa hiçbir bilgi girmeyin. Ayrıntılar için [panel bağlantısına](kurulum.md#panel) bakın.
 3. “Header fields are too long” hatasında aynı adresi özel pencerede deneyin. Eski site verilerini yalnızca bu adres için temizleyin.

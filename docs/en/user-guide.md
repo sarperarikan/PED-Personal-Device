@@ -22,8 +22,6 @@ This guide starts after the device boots. On a new device, choose a language and
 
 Use **1 → 1** for battery level, **1 → 2** for Wi-Fi connection status, **1 → 3** for the active assistant, **1 → 4** for version and memory, and **1 → 5** for the panel address.
 
-**Updated firmware only.** With the v0.6.0-dev download, press **9** and use the HTTPS address announced by the card.
-
 1. On the same local network as the card, open <https://accessimind/>. If the name is unavailable, try <https://accessimind.local/>. If neither name resolves, press **9** to hear the IP address and type it after `https://`. If the panel is off, check Wi-Fi first.
 2. Compare the certificate fingerprint over USB as described in the [setup guide](setup.md#panel). If it differs, do not sign in.
 3. Press **0** or **P** on the device to hear the four-digit panel code. Enter every digit, including leading zeros. Listen in private.
