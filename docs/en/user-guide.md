@@ -80,7 +80,7 @@ The device directs you to the panel. This version imports from **FTPS** servers 
 
 **4 → 1** selects OpenAI, **4 → 2** OpenClaw and **4 → 3** Hermes. Configure the profile first. **4 → 6** or **Space** finds a local assistant. **4 → 7** opens remote pairing. **4 → 8** tests the connection.
 
-Use **4 → 4** or the top button to start recording. Speak, then press the top button or Enter to send. Delete cancels. Double press also applies while recording. In OpenAI mode use **4 → 5** or **W** for a web search. The panel may disconnect briefly during a voice request. [Configure and test AI providers](ai.md)
+Use **4 → 4** or the top button to start recording. Speak, then press the top button or Enter to send. Delete cancels. Double press also applies while recording. Use **W** or **4 → 5** to request a web search. Direct OpenAI search works as before. For OpenClaw or Hermes, pair the device with an up-to-date AccessiMind Connect server and enable a web tool for the assistant on that server. The panel may disconnect briefly during a voice request. [Configure and test AI providers](ai.md)
 
 ## 5. Settings
 

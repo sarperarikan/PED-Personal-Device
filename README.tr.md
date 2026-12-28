@@ -11,6 +11,8 @@ PED ile bilgisayarı açmadan pil düzeyini dinleyebilir, bir notu okuyabilir, k
 
 Yalnızca **M5Stack Cardputer-ADV, ESP32-S3, 8 MB** için hazırlanmıştır. Kartın üstündeki model adını kontrol edin. Başka bir ESP32-S3 aynı USB kimliğiyle görünebilir. PED proje adıdır. Kart ve Windows aracı **AccessiMind** adını kullanır. Bu depo kart sürümünün kullanım belgelerini ve hazır genel paketini dağıtır.
 
+**Henüz yayımlanmayan web araması düzeltmesi** · [OpenClaw veya Hermes ile W kullanımı](docs/tr/yapay-zeka.md) için güncel kart yazılımı, Connect ve uyumlu bir geçit gerekiyor. Bağlantıdaki v0.6.0-dev paketi bu değişikliği içermiyor.
+
 ## Nereden başlamalıyım?
 
 - **İlk defa kuruyorum.** [İndirme, doğrulama ve ilk yükleme](docs/tr/kurulum.md) ile başlayın. Yükleme mevcut yazılımı değiştirir. Önce dosyalarınızı yedekleyin.

@@ -35,7 +35,7 @@ If the firmware version appears, USB is working. Run `AccessiMind.exe` to config
 
 - Check connectivity with **1 → 2** and the active assistant with **1 → 3**. Try one short question first.
 - For Connect, use **4 → 8** to check authorization. A successful result does not test speech. Check the speech and chat services separately on your server.
-- Include the city in a location-specific request. Select direct OpenAI mode to use the card's web search. See [provider troubleshooting](ai.md#help).
+- Include the city in a location-specific request. Use **W** or **4 → 5** to search. For OpenClaw or Hermes, check the Connect version and the web tool on the server. See [provider troubleshooting](ai.md#help).
 
 ## Files appear to be missing
 

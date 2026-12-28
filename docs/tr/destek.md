@@ -35,7 +35,7 @@ Yazılım sürümü görünüyorsa USB çalışıyor. Wi-Fi ayarı için `Access
 
 - **1 → 2** ile bağlantıya, **1 → 3** ile etkin asistana bakın. Önce kısa bir soru deneyin.
 - Connect kullanıyorsanız **4 → 8** ile eşleştirme yetkisini sınayın. Başarılı sonuç ses hizmetinin de çalıştığını garanti etmez. Sunucudaki ses ve sohbet hizmetlerini ayrı ayrı kontrol edin.
-- Konum isteyen bir soruda şehir adını belirtin. Kartın web araması için doğrudan OpenAI modunu seçin. [Sağlayıcıya göre çözüm adımları](yapay-zeka.md#help).
+- Konum isteyen bir soruda şehir adını belirtin. Web araması için **W** veya **4 → 5** kullanın. OpenClaw veya Hermes seçiliyse Connect sürümünü ve sunucunun web aracını kontrol edin. [Sağlayıcıya göre çözüm adımları](yapay-zeka.md#help).
 
 ## Dosyalar görünmüyor
 

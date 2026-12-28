@@ -80,7 +80,7 @@ Kart sizi panele yönlendirir. Bu sürüm açık TLS yükseltmesi kullanan **FTP
 
 **4 → 1** OpenAI, **4 → 2** OpenClaw, **4 → 3** Hermes profilini seçer. Önce ilgili profili yapılandırın. **4 → 6** veya **Boşluk** yerel asistan arar. **4 → 7** uzak eşleştirmeyi açar. **4 → 8** bağlantıyı sınar.
 
-**4 → 4** veya üst düğmeyle kaydı başlatın. Konuşun. Üst düğme veya Enter ile gönderin, Sil ile iptal edin. Çift basma kuralı kayıt sırasında da geçerlidir. OpenAI'da web araması için **4 → 5** veya **W** kullanın. Ses isteği sırasında panel geçici olarak kesilebilir. [Sağlayıcıları yapılandırma ve sınama](yapay-zeka.md)
+**4 → 4** veya üst düğmeyle kaydı başlatın. Konuşun. Üst düğme veya Enter ile gönderin, Sil ile iptal edin. Çift basma kuralı kayıt sırasında da geçerlidir. **W** veya **4 → 5** ile web araması isteyin. Doğrudan OpenAI kullanımında önceki arama davranışı korunur. OpenClaw veya Hermes için kartı güncel AccessiMind Connect ile eşleştirin ve sunucudaki asistana web aracı erişimi verin. Ses isteği sırasında panel geçici olarak kesilebilir. [Sağlayıcıları yapılandırma ve sınama](yapay-zeka.md)
 
 ## 5. Ayarlar
 

@@ -160,7 +160,11 @@ Use this path only if your gateway operator supplies a compatible voice server a
 3. Send with the top button or Enter. Recordings last up to 8 seconds. Use Delete to cancel. Cancellation cannot recall data already transmitted.
 4. Listen for the reply. The device temporarily suspends its HTTPS panel during the request. Reopen it after playback if necessary. External assistants control their own reply language.
 
-**The built-in web search works with direct OpenAI.** Start a search with W or **4 → 5**. Ask “What’s the weather in Antalya today?” Some questions, including weather, can also trigger lookup during ordinary conversation. If prompted for a city, use the top button to record the question again including the city. Check **AI → Temporary history** in the panel for any source links. With OpenClaw or Hermes use a regular voice question. Web access depends on your server’s tools.
+Use **W** or **4 → 5** to request a web search. Direct OpenAI search works as before. For OpenClaw or Hermes, pair the device with an up-to-date AccessiMind Connect server and enable a web tool for the assistant on that server. Ask “What’s the weather in Antalya today?” In OpenAI mode some questions, including weather, can also trigger a lookup during ordinary conversation. If prompted for a city, use the top button to record the question again including the city. Check **AI → Temporary history** in the panel for any source links.
+
+Connect instructs OpenClaw or Hermes Agent to use a web tool and include a source link. It checks the reply for a URL in the expected format. A matching URL cannot prove that a search ran or that the answer is accurate. Custom voice gateways need separate web endpoints. Ordinary conversation with the top button is unchanged.
+
+For a custom gateway, keep `AMI_VOICE_URL` ending in `/voice` for ordinary conversation. Under the same path prefix, add `/voice-web` for Turkish and `/voice-web-en` for English. For example, `/ami/voice` requires `/ami/voice-web` and `/ami/voice-web-en`. Both endpoints must accept `POST` requests containing raw PCM16 LE, mono, 16 kHz audio and return the same format on success. Return HTTP 424 for a missing source and HTTP 501 for unsupported web search.
 
 <a id="help"></a>
 
@@ -169,7 +173,7 @@ Use this path only if your gateway operator supplies a compatible voice server a
 - **No server found.** Verify the bridge is running. Check whether local clients can reach each other, mDNS announcements are available and TCP 18799 is reachable. Guest networks and client isolation can prevent discovery. Save the address manually for remote installations.
 - **Code rejected.** Select the server and provider again. Generate one new code and preserve leading zeros. If the local IP address or certificate changed, verify the identity and pair again. Never accept an unexplained identity change.
 - **Authorization succeeds but there is no speech.** Try a short question with the top button. Check the chat API response, the two separate credential files, access to speech models and service logs. For an existing gateway check the raw PCM format. “Key saved” in the panel does not test your provider account.
-- **Search fails.** Check OpenAI is active. First try an ordinary voice question. Then use W with an explicit city and date. The device may announce failure if it cannot verify a source.
+- **Search fails.** First try an ordinary voice question. Then use W with an explicit city and date. For HTTP 424 check the source and web tool. For HTTP 501 check the Connect version and gateway routes.
 - **Service fails to start.** Check the user account, file permissions and port conflicts. On Mac use `launchctl print gui/$(id -u)/org.accessimind.connect`. On Linux use `journalctl --user -u ami-connect.service`. On Windows check the first terminal. Redact private data before sharing logs.
 
 ### Replacing or losing a device

@@ -2,6 +2,11 @@
 
 [Release / Sürüm](https://github.com/sarperarikan/PED-Personal-Device/releases/tag/v0.6.0-dev) · [English](README.md) · [Türkçe](README.tr.md)
 
+## Unreleased · Henüz yayımlanmadı
+
+- **English** — W and 4 → 5 now capture and send speech for remote web searches. Connect distinguishes unsupported gateways from answers without sources. See [gateway integration](connect/VOICE.md). The board files here cover this fix only and require the full firmware project to build. The v0.6.0-dev download is unchanged.
+- **Türkçe** — W ve 4 → 5 artık uzak web araması için sesi kaydedip gönderiyor. Connect, aramayı desteklemeyen geçitleri kaynaksız yanıtlardan ayırıyor. [Geçit entegrasyonunu](connect/VOICE.md) inceleyin. Buradaki kart dosyaları yalnızca bu düzeltmeyi kapsıyor. Derleme için tam kart yazılımı projesi gerekiyor. v0.6.0-dev indirmesi değişmedi.
+
 ## English · First general preview
 
 - Windows x64 USB installer, spoken setup wizard, switchable Turkish and English, optional double press and local HTTPS management.

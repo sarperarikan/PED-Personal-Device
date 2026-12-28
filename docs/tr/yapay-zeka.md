@@ -160,7 +160,11 @@ Bu adımı yalnızca geçit yöneticiniz ses protokolünü destekleyen bir sunuc
 3. Üst düğmeyle veya Enter ile gönderin. Kayıt en fazla 8 saniyedir. İptal etmek için Sil kullanın. Gönderim başladıktan sonra iptal, iletilmiş veriyi geri alamaz.
 4. Yanıtı dinleyin. İşlem sırasında kart HTTPS panelini geçici olarak durdurur. Yanıt bitince gerekirse paneli yeniden açın. Harici asistanın yanıt dili kendi ayarlarına bağlıdır.
 
-**Web araması doğrudan OpenAI ile çalışır.** W veya **4 → 5** ile arama isteği başlatın. “Bugün Antalya’da hava durumu nasıl?” diye sorun. Hava durumu gibi bazı sorular normal konuşmada da aramayı tetikler. Şehir sorulursa üst düğmeyle yeni kayıt başlatıp şehirle birlikte soruyu tekrarlayın. Panelde **Yapay zekâ → Geçici geçmiş** altında varsa kaynakları inceleyin. OpenClaw veya Hermes kullanırken normal sesli soruyu kullanın. İnternet erişimi sunucunuzdaki araçlara bağlıdır.
+**W** veya **4 → 5** ile web araması isteyin. Doğrudan OpenAI kullanımında önceki arama davranışı korunur. OpenClaw veya Hermes için kartı güncel AccessiMind Connect ile eşleştirin ve sunucudaki asistana web aracı erişimi verin. “Bugün Antalya’da hava durumu nasıl?” diye sorun. OpenAI modunda hava durumu gibi bazı sorular normal konuşmada da aramayı tetikleyebilir. Şehir sorulursa üst düğmeyle şehir adını da içeren yeni bir soru kaydedin. Panelde **Yapay zekâ → Geçici geçmiş** altında varsa kaynakları inceleyin.
+
+Connect, OpenClaw veya Hermes Agent’a web aracı kullanmasını ve kaynak bağlantısı eklemesini söyler. Yanıtta URL biçiminde bir bağlantı arar. Bu kontrol arama yapıldığını veya bilginin doğru olduğunu kanıtlamaz. Özel ses geçidi kullanıyorsanız web uç noktalarını ayrıca yapılandırın. Üst düğmeyle normal konuşma değişmez.
+
+Özel geçitte `AMI_VOICE_URL` normal konuşma için `/voice` ile bitmelidir. Aynı yol önekinde Türkçe için `/voice-web`, İngilizce için `/voice-web-en` ekleyin. Örneğin `/ami/voice` için `/ami/voice-web` ve `/ami/voice-web-en` gerekir. İki uç nokta da `POST` ile ham PCM16 LE, mono, 16 kHz ses almalı ve başarı durumunda aynı biçimde ses döndürmelidir. Kaynak yoksa HTTP 424, web araması desteklenmiyorsa HTTP 501 döndürün.
 
 <a id="help"></a>
 
@@ -169,7 +173,7 @@ Bu adımı yalnızca geçit yöneticiniz ses protokolünü destekleyen bir sunuc
 - **Sunucu bulunamadı.** Önce geçidin çalıştığını doğrulayın. Aynı ağdaki cihazların birbirine ulaşabildiğini, mDNS duyurularını ve TCP 18799 erişimini kontrol edin. Misafir ağı ve istemci yalıtımı keşfi engelleyebilir. Uzak kurulumda adresi elle kaydedin.
 - **Kod reddedildi.** Sunucu ve sağlayıcıyı yeniden seçin. Tek bir yeni kod üretip baştaki sıfırları koruyarak girin. Yerel sunucunun IP’si veya sertifikası değiştiyse kimliği tekrar doğrulayıp yeniden eşleştirin. Bilinmeyen kimlik değişikliğini onaylamayın.
 - **Yetki testi geçti ama ses yok.** Önce üst düğmeyle kısa bir soru sorun. Sohbet API’sinin yanıtını, iki ayrı anahtar dosyasını, ses modeli erişimini ve hizmet günlüklerini kontrol edin. Geçit kullanıyorsanız ham PCM biçimini denetleyin. Panelde “Anahtar kayıtlı” mesajı sağlayıcı hesabını sınamaz.
-- **Arama başarısız.** Etkin sağlayıcının OpenAI olduğunu kontrol edin. Önce basit bir sesli soru sorun. Ardından W ile şehir ve tarih içeren açık bir soru deneyin. Kaynak doğrulanamazsa kart başarısızlık anonsu verebilir.
+- **Arama başarısız.** Önce normal sesli soruyu sınayın. Ardından W ile şehir ve tarih belirterek yeniden deneyin. HTTP 424 alırsanız kaynağı ve web aracını, HTTP 501 alırsanız Connect sürümünü ve geçit yollarını kontrol edin.
 - **Hizmet başlamıyor.** Kullanıcı hesabını, dosya izinlerini ve port çakışmasını kontrol edin. Mac’te `launchctl print gui/$(id -u)/org.accessimind.connect`, Linux’ta `journalctl --user -u ami-connect.service` kullanın. Windows’ta ilk terminali kontrol edin. Günlükleri paylaşmadan önce özel bilgileri kaldırın.
 
 ### Kartı değiştirme veya kaybetme

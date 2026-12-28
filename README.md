@@ -11,6 +11,8 @@ Check the battery, read a note, send a saved infrared command or use the card as
 
 Built for **M5Stack Cardputer-ADV, ESP32-S3, 8 MB** only. Check the model label before installing. Other ESP32-S3 boards may share the USB identifier. PED is the project name. The firmware and Windows utility identify themselves as **AccessiMind**. This repository distributes the general package and its documentation.
 
+**Unreleased web search fix** · [W with OpenClaw or Hermes](docs/en/ai.md) requires updated firmware, Connect and a compatible gateway. The linked v0.6.0-dev download predates this change.
+
 ## Start here
 
 - **Installing for the first time?** Follow [Download, verification and setup](docs/en/setup.md). Back up your files first. Flashing replaces the existing firmware.
